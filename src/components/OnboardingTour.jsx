@@ -78,6 +78,8 @@ const BUTTON_CLASS =
 
 export default function OnboardingTour({ onClose }) {
   const trackRef = useRef(null)
+  // 按按鈕切換時要捲到的那一張；捲到之前忽略 scroll 事件，手指一碰就取消
+  const targetRef = useRef(null)
   const [current, setCurrent] = useState(0)
   const last = CARDS.length - 1
 
@@ -97,15 +99,21 @@ export default function OnboardingTour({ onClose }) {
     if (!track) return
     const next = Math.max(0, Math.min(last, i))
     const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    targetRef.current = next
     track.scrollTo({ left: next * track.clientWidth, behavior: smooth ? 'smooth' : 'auto' })
     setCurrent(next)
   }, [last])
 
-  // 使用者用手指滑動時，依捲動位置更新目前是第幾張
+  // 使用者用手指滑動時，依捲動位置更新目前是第幾張。
+  // 按按鈕觸發的平滑捲動途中不更新：不然捲到一半前會先被算回上一張、過半又變下一張，按鈕跟圓點會來回跳。
   const handleScroll = () => {
     const track = trackRef.current
     if (!track) return
     const i = Math.round(track.scrollLeft / track.clientWidth)
+    if (targetRef.current !== null) {
+      if (Math.abs(track.scrollLeft - targetRef.current * track.clientWidth) < 2) targetRef.current = null
+      return
+    }
     if (i !== current) setCurrent(i)
   }
 
@@ -115,13 +123,15 @@ export default function OnboardingTour({ onClose }) {
       <Backdrop className="bg-card" />
       <div className="relative flex h-full w-full max-w-[393px] flex-col pt-[env(safe-area-inset-top)] text-brown land:max-w-[700px]">
         <div className="flex shrink-0 justify-end px-5 pt-[18px] land:pt-2">
+          {/* 咖啡色字＋半透明白膠囊底：iOS 27 狀態列下方有模糊效果，原本淺灰字幾乎看不到 */}
           <button type="button" onClick={onClose}
-            className="p-2 text-base font-medium text-hint focus-visible:outline-2 focus-visible:outline-brown">
+            className="rounded-full bg-white/80 px-4 py-1.5 text-base font-medium text-brown focus-visible:outline-2 focus-visible:outline-brown">
             跳過
           </button>
         </div>
 
-        <div ref={trackRef} onScroll={handleScroll}
+        <div ref={trackRef} onScroll={handleScroll} onPointerDown={() => { targetRef.current = null }}
+          onTouchStart={() => { targetRef.current = null }}
           className="flex min-h-0 flex-1 snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {CARDS.map((card, i) => (
             <section key={card.title} aria-hidden={i !== current}
@@ -144,14 +154,17 @@ export default function OnboardingTour({ onClose }) {
           ))}
         </div>
 
-        <div className="flex shrink-0 gap-3 px-6 pb-[calc(40px+env(safe-area-inset-bottom))] pt-4 land:pb-[calc(10px+env(safe-area-inset-bottom))] land:pt-2">
-          {current > 0 && (
-            <button type="button" onClick={() => go(current - 1)} className={`${BUTTON_CLASS} bg-white`}>
+        {/* 「上一步」一直都在 DOM 裡，第 1 張時寬度縮成 0、透明；滑到第 2 張再平滑展開，
+            「下一步」跟著從整排縮成半寬，避免按鈕瞬間出現造成跳動。間距用 margin 而不是 gap，才能一起收掉。 */}
+        <div className="flex shrink-0 px-6 pb-[calc(40px+env(safe-area-inset-bottom))] pt-4 land:pb-[calc(10px+env(safe-area-inset-bottom))] land:pt-2">
+          <div inert={current === 0} aria-hidden={current === 0}
+            className={`flex basis-0 overflow-hidden transition-[flex-grow,margin,opacity] duration-[250ms] ease-out motion-reduce:transition-none ${current > 0 ? 'mr-3 grow opacity-100' : 'mr-0 grow-0 opacity-0'}`}>
+            <button type="button" onClick={() => go(current - 1)} className={`${BUTTON_CLASS} whitespace-nowrap bg-white`}>
               上一步
             </button>
-          )}
+          </div>
           <button type="button" onClick={() => (current === last ? onClose() : go(current + 1))}
-            className={`${BUTTON_CLASS} bg-blue`}>
+            className={`${BUTTON_CLASS} basis-0 whitespace-nowrap bg-blue`}>
             {current === last ? '開始使用' : '下一步'}
           </button>
         </div>
