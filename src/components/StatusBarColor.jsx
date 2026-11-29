@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { useStatusBarOverrideValue } from '../lib/statusBarOverride'
+import { useStatusBarOverrideValue, useStatusBarDimValue, blendOver } from '../lib/statusBarOverride'
 
 /**
  * 狀態列（時間・電量那條）底色跟著目前頁面頂端的顏色走，不再多一條白色色塊。
@@ -35,7 +35,9 @@ const DEFAULT_PAGE_BG = '#ffffff'
 export default function StatusBarColor() {
   const { pathname } = useLocation()
   const override = useStatusBarOverrideValue()
-  const color = override ?? COLOR_BY_PATH[pathname] ?? DEFAULT_COLOR
+  const base = override ?? COLOR_BY_PATH[pathname] ?? DEFAULT_COLOR
+  // 聚光燈教學、彈窗開著：狀態列疊上跟遮罩同一層暗色
+  const color = useStatusBarDimValue().reduce(blendOver, base)
   const pageBg = PAGE_BG_BY_PATH[pathname] ?? DEFAULT_PAGE_BG
 
   useEffect(() => {

@@ -4,6 +4,7 @@
  * 遮罩 rgba(0,0,0,.5)；「圖示 X」35×35 在 (11,10)；有陰影的彈窗用 0 4px 4px 25%。
  */
 import { XmarkIcon } from './icons'
+import { useStatusBarDim } from '../lib/statusBarOverride'
 
 /**
  * 全螢幕遮罩的半透明底色。iPhone 主畫面 App（black-translucent）的 fixed 視窗比螢幕矮，
@@ -13,7 +14,11 @@ import { XmarkIcon } from './icons'
  * 放在 fixed inset-0 的容器裡當第一個子元素；容器裡的內容要加 relative 才會疊在底色上面。
  * 容器本身維持 inset-0，彈窗置中位置不變。標籤彈窗、打碼視窗也用這個。
  */
+// 黑色半透明遮罩（bg-black/50、bg-black/70）開著時，狀態列也疊上同一層暗色；
+// 不透明的底色（例如第一次使用教學的 bg-card）不處理，那些頁面自己指定狀態列顏色。
 export function Backdrop({ className = 'bg-black/50' }) {
+  const alpha = className.match(/\bbg-black\/(\d+)\b/)?.[1]
+  useStatusBarDim(alpha ? [0, 0, 0, Number(alpha) / 100] : null)
   return <div aria-hidden="true" className={`absolute inset-x-0 top-0 -bottom-[100lvh] ${className}`} />
 }
 
