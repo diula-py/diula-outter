@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { findVisible } from '../lib/tours'
+import { useStatusBarDim } from '../lib/statusBarOverride'
 
 /**
  * 聚光燈導覽：畫面變暗，只亮出正在介紹的按鈕，旁邊用泡泡說明（「尋找／拾獲使用教學」，
@@ -16,6 +17,8 @@ import { findVisible } from '../lib/tours'
 const PAD = 6 // 亮區比按鈕大一圈，露出一點頁面底色當白邊
 const GAP = 14 // 亮區和泡泡的距離
 const SIDE = 16 // 泡泡離螢幕左右
+// 遮罩顏色 rgba(30,20,10,0.62)；狀態列（StatusBarColor）也用同一層算出變暗後的顏色
+export const SPOTLIGHT_DIM = [30, 20, 10, 0.62]
 
 const BTN = 'box-border h-11 shrink-0 rounded-[50px] border border-black px-5 text-base font-medium text-brown ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brown'
@@ -57,6 +60,9 @@ export default function SpotlightTour({ steps, label, onClose }) {
   const nextRef = useRef(null)
   const last = (list?.length ?? 0) - 1
   const step = list?.[cur]
+
+  // 狀態列（時間・電量那條）也一起變暗
+  useStatusBarDim(SPOTLIGHT_DIM)
 
   // 一個步驟都沒有（例如畫面上找不到任何按鈕）：直接當作看完
   useEffect(() => { if (list && list.length === 0) onClose() }, [list, onClose])
@@ -124,7 +130,7 @@ export default function SpotlightTour({ steps, label, onClose }) {
             {holes?.map((h, i) => <rect key={i} x={h.x} y={h.y} width={h.w} height={h.h} rx={h.rx} fill="#000" />)}
           </mask>
         </defs>
-        <rect width="100%" height="100%" fill="rgba(30,20,10,0.62)" mask="url(#spotlight-mask)" />
+        <rect width="100%" height="100%" fill={`rgba(${SPOTLIGHT_DIM.join(',')})`} mask="url(#spotlight-mask)" />
       </svg>
 
       <div
