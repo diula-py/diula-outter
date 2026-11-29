@@ -4,6 +4,9 @@
    用 land: 這個 variant 把主要頁面改成兩欄。平板／桌機（高度 > 540px）不受影響。
    例：land:grid land:col-start-2 */
 @custom-variant land (@media (orientation: landscape) and (max-height: 540px));
+/* 平板（直放／橫放都算）：寬 768~1023 且高度 > 540（排除手機橫放，那是 land:）。
+   表單頁在平板上不並排，改成手機版整頁等比例放大（zoom），見 FormKit 的 FormPage。 */
+@custom-variant tab (@media (min-width: 768px) and (max-width: 1023.98px) and (min-height: 541px));
 
 /* ============================================================
    DiuLa! Design Tokens  (from design.md)
