@@ -29,7 +29,10 @@ export default function DesktopTopNav() {
 
   return (
     <header className="hidden h-[78px] w-full bg-blue lg:flex lg:justify-center">
-      <div className="flex w-full max-w-[1536px] items-center justify-between px-10">
+      {/* 2026-11-29：加了 FAQ／關於DiuLa! 之後，導覽列原本自己一組的 max-w-[1536px]+px-10
+          跟下面 Hero／卡片用的 max-w-[1280px]+px-12 對不起來——寬螢幕時 logo 和卡片左緣
+          不同一條線。改成跟 Hero／卡片同一組寬度+留白，logo（左）、卡片（右）兩側都對齊。 */}
+      <div className="flex w-full max-w-[1280px] items-center justify-between px-12">
         {/* diula-logo.png 是正方形畫布、文字只佔中間一小條，直接設高度幾乎看不到字——
             改用裁過的 diula-logo-cropped.png（跟 HomePage hero 插圖同一張），高度才吃得到。
             點 logo 回首頁是一般網站慣例，手機版沒有對應元件所以不用管那邊。 */}

@@ -90,7 +90,7 @@ function HeroCarousel({ heroes }) {
         type="button"
         aria-label="上一張"
         onClick={() => goTo((active - 1 + heroes.length) % heroes.length)}
-        className="absolute left-4 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-brown bg-white text-brown shadow-sm transition hover:brightness-[.97]"
+        className="absolute left-6 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-brown bg-white text-brown shadow-sm transition hover:brightness-[.97]"
       >
         <ChevronLeftIcon className="h-5 w-5" />
       </button>
@@ -98,7 +98,7 @@ function HeroCarousel({ heroes }) {
         type="button"
         aria-label="下一張"
         onClick={() => goTo((active + 1) % heroes.length)}
-        className="absolute right-4 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-brown bg-white text-brown shadow-sm transition hover:brightness-[.97]"
+        className="absolute right-6 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-brown bg-white text-brown shadow-sm transition hover:brightness-[.97]"
       >
         <ChevronLeftIcon className="h-5 w-5 -scale-x-100" />
       </button>
