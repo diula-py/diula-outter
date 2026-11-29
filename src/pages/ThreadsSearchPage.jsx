@@ -111,7 +111,7 @@ export default function ThreadsSearchPage() {
       </div>
 
       {/* 回到頂部：右下角、離底部 20px（這頁沒有底部膠囊） */}
-      <BackToTopButton bottomClass="bottom-[calc(20px+env(safe-area-inset-bottom))]" />
+      <BackToTopButton bottomClass="bottom-[calc(20px+env(safe-area-inset-bottom))]" widthClass="w-[calc(100%-40px)] max-w-[340px] land:max-w-[708px] md:max-w-[708px]" />
     </div>
 
     {/* ======== 桌機（lg:）：照 2026-11 Figma「Threads尋找遺失物」CSS。這頁是列表頁，

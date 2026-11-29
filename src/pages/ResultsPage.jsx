@@ -121,7 +121,8 @@ export default function ResultsPage() {
   }, [])
 
   const emptyBox =
-    'box-border w-full rounded-[10px] border border-black bg-input px-5 py-[30px] text-center text-sm font-medium leading-normal opacity-70'
+    // 平板／手機橫放的清單是 2 欄 grid：0 筆時這塊要跨兩欄、置中，不然會縮在左欄
+    'box-border w-full rounded-[10px] border border-black bg-input px-5 py-[30px] text-center text-sm font-medium leading-normal opacity-70 land:col-span-full land:max-w-[340px] land:justify-self-center md:col-span-full md:max-w-[340px] md:justify-self-center'
 
   if (handled) return null
   // 直接開網址（沒有比對資料）→ 回首頁；有資料但 0 筆照常顯示，下方有引導文字
@@ -243,7 +244,8 @@ export default function ResultsPage() {
       )}
 
       {/* 回到頂部：在「都沒有我的物品」膠囊上方 15px */}
-      <BackToTopButton bottomClass="bottom-[calc(95px+env(safe-area-inset-bottom))]" />
+      {/* 平板／手機橫放清單是 2 欄 708 寬，按鈕跟著貼齊清單右緣，不會卡在畫面正中間 */}
+      <BackToTopButton bottomClass="bottom-[calc(95px+env(safe-area-inset-bottom))]" widthClass="w-[calc(100%-40px)] max-w-[340px] land:max-w-[708px] md:max-w-[708px]" />
 
       {/* 都沒有我的物品：藍底膠囊 350×60（同其他主要膠囊）、陰影，浮在離視窗底部 20px（＋iOS 底部橫條安全區）。
           隱藏時淡出並往下 10px、不能點也不能用 Tab 選到；頁面底部留 100px，滑到底最後一張卡片不會被蓋住 */}
