@@ -1,11 +1,11 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import SectionTitle from './SectionTitle'
 import PillButton from './PillButton'
 import AddFriendBanner from './AddFriendBanner'
 import DesktopTopNav from './DesktopTopNav'
+import DesktopHeroBanner from './DesktopHeroBanner'
 import DesktopFooter from './DesktopFooter'
-import { ChevronLeftIcon } from './icons'
 import { WireDialog, DialogTitle, DialogButton } from './DialogKit'
 import { useOnline } from '../lib/useOnline'
 import { asset } from '../lib/asset'
@@ -14,109 +14,9 @@ import { FIND_HERO, FOUND_HERO } from '../lib/homeHeroes'
 import { openTour } from '../lib/tours'
 import FloatingStickers from './FloatingStickers'
 
-/**
- * 桌機版 Hero 卡片本體：維持原本桌機版的大尺寸（滿版寬、p-16、rounded-[40px]），
- * 不是把手機版 350×190 的小卡片直接放大——那樣文字/插圖會整組擠在左上角。
- * 插圖跟文案沿用手機版同一份資料（hero.image / hero.desktop），只是排版換成
- * 大尺寸的左文右圖 flex，不是手機版那套絕對定位。
- */
 // hero.bg 有半透明色（尋找＝rgba 黃 60%），直接當底色的話後面的漂浮貼紙（FloatingStickers）
 // 會透出來。底下先墊一層白色（＝頁面底色，看起來完全一樣），貼紙就會被 Banner 擋住。
 const heroBg = (bg) => ({ background: `linear-gradient(${bg}, ${bg}), #fff` })
-
-function DesktopHeroSlide({ hero }) {
-  return (
-    <section
-      className="flex w-full items-center gap-16 rounded-[40px] border border-brown p-16 box-border"
-      style={heroBg(hero.bg)}
-    >
-      <div className="flex max-w-[600px] flex-1 flex-col items-start gap-5">
-        <h1 className="m-0 text-[32px] font-bold leading-[38px] tracking-[-0.64px] text-brown">
-          {hero.desktop.title.map((line, i) => (
-            <span key={i} className="block">{line}</span>
-          ))}
-        </h1>
-        {hero.desktop.logo && <img src={hero.desktop.logo} alt="DiuLa!" className="h-7" />}
-        <p className="m-0 text-lg leading-[29px] text-brown">{hero.desktop.subtitle}</p>
-        <p className="m-0 text-sm leading-relaxed text-brown">{hero.desktop.tagline}</p>
-      </div>
-      <img
-        src={hero.image.src}
-        alt=""
-        aria-hidden="true"
-        className="hidden h-[220px] w-[220px] shrink-0 object-contain sm:block"
-      />
-    </section>
-  )
-}
-
-/**
- * 桌機版 Hero 輪播（2026-11 定案：維持原本桌機版 Hero 的大尺寸，但內容改成跟手機版
- * 一樣的插圖主題，左右滑動切換「尋找」「拾獲」兩張）。用原生 scroll-snap 做，
- * 觸控板／觸控螢幕可以直接滑，滑鼠使用者則點左右箭頭或下面的圓點。
- */
-function HeroCarousel({ heroes }) {
-  const scrollerRef = useRef(null)
-  const [active, setActive] = useState(0)
-
-  // 左右箭頭都一直顯示、可以循環：第一張按「上一張」跳到最後一張，最後一張按「下一張」回到第一張
-  function goTo(i) {
-    const el = scrollerRef.current
-    if (!el) return
-    el.scrollTo({ left: i * el.clientWidth, behavior: 'smooth' })
-  }
-
-  function handleScroll() {
-    const el = scrollerRef.current
-    if (!el || !el.clientWidth) return
-    setActive(Math.round(el.scrollLeft / el.clientWidth))
-  }
-
-  return (
-    <div className="relative mx-auto w-full max-w-[1280px] px-12 box-border">
-      <div
-        ref={scrollerRef}
-        onScroll={handleScroll}
-        className="flex w-full snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {heroes.map((hero, i) => (
-          <div key={i} className="w-full shrink-0 snap-center">
-            <DesktopHeroSlide hero={hero} />
-          </div>
-        ))}
-      </div>
-
-      <button
-        type="button"
-        aria-label="上一張"
-        onClick={() => goTo((active - 1 + heroes.length) % heroes.length)}
-        className="absolute left-6 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-brown bg-white text-brown shadow-sm transition hover:brightness-[.97]"
-      >
-        <ChevronLeftIcon className="h-5 w-5" />
-      </button>
-      <button
-        type="button"
-        aria-label="下一張"
-        onClick={() => goTo((active + 1) % heroes.length)}
-        className="absolute right-6 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-brown bg-white text-brown shadow-sm transition hover:brightness-[.97]"
-      >
-        <ChevronLeftIcon className="h-5 w-5 -scale-x-100" />
-      </button>
-
-      <div className="mt-4 flex justify-center gap-2">
-        {heroes.map((_, i) => (
-          <button
-            key={i}
-            type="button"
-            aria-label={`第 ${i + 1} 張`}
-            onClick={() => goTo(i)}
-            className={`h-2 w-2 rounded-full transition ${active === i ? 'bg-brown' : 'bg-brown/25'}`}
-          />
-        ))}
-      </div>
-    </div>
-  )
-}
 
 /**
  * 底部「拾獲／尋找」兩個分頁共用的骨架。
@@ -144,7 +44,7 @@ export default function HomeTabPage({ title, items, hero, tour }) {
   const online = useOnline()
   const [offlineNotice, setOfflineNotice] = useState('') // 離線時按到需要網路的功能 → 彈窗顯示功能名稱
 
-  const renderItem = (item, lgBorder = 'black') => {
+  const renderItem = (item) => {
     const blocked = item.needsOnline && !online
     return (
       <PillButton
@@ -153,7 +53,6 @@ export default function HomeTabPage({ title, items, hero, tour }) {
         label={item.label}
         href={item.href}
         dimmed={blocked}
-        lgBorder={lgBorder}
         tour={item.tour}
         onClick={blocked ? () => setOfflineNotice(item.label) : item.to ? () => navigate(item.to) : undefined}
       />
@@ -207,39 +106,36 @@ export default function HomeTabPage({ title, items, hero, tour }) {
         </section>
       </div>
 
-      {/* ======== 桌機（lg:）：照 2026-11 Figma 桌機設計稿，上方導覽列＋Hero＋雙卡片
-          （尋找遺失物／登錄拾獲物合併顯示在同一頁，不管是從 / 還是 /found 進來畫面都一樣） ======== */}
+      {/* ======== 桌機（lg:）：2026-12 首頁 Banner／卡片改版——上方導覽列＋主打 Banner
+          （輪播「尋找」「拾獲」兩張）＋雙卡片（尋找遺失物／登錄拾獲物合併顯示在同一頁，
+          不管是從 / 還是 /found 進來畫面都一樣） ======== */}
       <div className="hidden lg:flex lg:w-full lg:flex-col lg:items-center">
         <DesktopTopNav />
 
-        {/* 2026-11 定案：桌機版 Hero 維持原本大尺寸，內容改成跟手機版一樣的插圖主題，
-            可左右滑動切換「尋找」「拾獲」兩張（見 HeroCarousel）。 */}
-        <div className="mt-10 w-full">
-          <HeroCarousel heroes={[FIND_HERO, FOUND_HERO]} />
-        </div>
+        {/* 內容容器：max-width 1094（content-box，所以左右 padding 24 是另外加的，不是從
+            1094 扣掉）＋上 40／下 64。1470 寬視窗下算出來內容區左緣離視窗左邊剛好 188px，
+            對齊導覽列 logo「DiuLa!」的「a」右緣（見 DesktopTopNav.jsx 的 188px 計算）。 */}
+        <div className="mx-auto box-content w-full max-w-[1094px] px-6 pt-10 pb-16">
+          <DesktopHeroBanner heroes={[FIND_HERO, FOUND_HERO]} />
 
-
-        {/* 兩張卡片 560 寬＋64 間距＝1184，跟上面 Hero 同寬，所以在參考寬度 1280 時剛好並排、
-            滿版不留空；比這個窄（1024~1279px 左右的桌機寬度）就靠 flex-wrap 自動疊成兩排。 */}
-        <div className="mx-auto mt-16 w-full max-w-[1280px] px-12 box-border">
-          <div className="flex flex-wrap items-start justify-center gap-16">
-            <div id="desktop-find-card" className="flex w-[560px] max-w-full scroll-mt-24 flex-col items-start gap-10 rounded-[48px] border border-black bg-paper p-16 box-border">
+          <div className="cards-grid">
+            <div id="desktop-find-card" className="flex scroll-mt-24 flex-col items-start gap-[43px] rounded-[48px] border border-black bg-paper p-16 box-border">
               <div className="flex items-center gap-3">
                 <img src={asset('/icons/search.png')} alt="" className="h-8 w-8 object-contain" />
-                <h2 className="m-0 text-2xl font-normal text-brown">尋找遺失物</h2>
+                <h2 className="m-0 text-[24px] font-medium leading-[30px] text-[#2F1E0B]">尋找遺失物</h2>
               </div>
-              <div className="flex w-full flex-col gap-6">
-                {FIND_ITEMS.map((item) => renderItem(item, 'black'))}
+              <div className="flex w-full flex-col gap-[25px]">
+                {FIND_ITEMS.map((item) => renderItem(item))}
               </div>
             </div>
 
-            <div id="desktop-register-card" className="flex w-[560px] max-w-full scroll-mt-24 flex-col items-start gap-10 rounded-[48px] border border-black bg-paper p-16 box-border">
+            <div id="desktop-register-card" className="flex scroll-mt-24 flex-col items-start gap-[43px] rounded-[48px] border border-black bg-paper p-16 box-border">
               <div className="flex items-center gap-3">
                 <img src={asset('/icons/hand.png')} alt="" className="h-8 w-8 object-contain" />
-                <h2 className="m-0 text-2xl font-normal text-brown">登錄拾獲物</h2>
+                <h2 className="m-0 text-[24px] font-medium leading-[30px] text-[#2F1E0B]">登錄拾獲物</h2>
               </div>
-              <div className="flex w-full flex-col gap-6">
-                {REGISTER_ITEMS.map((item) => renderItem(item, 'brown'))}
+              <div className="flex w-full flex-col gap-[25px]">
+                {REGISTER_ITEMS.map((item) => renderItem(item))}
               </div>
             </div>
           </div>
