@@ -116,9 +116,10 @@ export default function ProfilePage() {
             2026-11-23：橫放時原本這排自己佔第 4 列，頁面比畫面高、一進來剛好被浮動 TabBar 擋住。
             改成放在使用者卡正下方（第 3 列，跟登出鈕同一列、上緣對齊；使用者卡不再 row-span-2），
             橫放的上下 padding 8 → 4px，整排落在 TabBar 上方。直式不受影響。
-            2026-11-30：加「聯絡我們」（放 FAQ 後面）變 5 個，每個寬 80 → 64px，整排總寬維持 320px
-            不會在 375 寬的手機溢出。 */}
-        <div className="mt-auto flex pt-[22px] text-[12px] font-normal leading-4 text-brown [&>*]:w-16 [&>*]:py-2 [&>*]:text-center land:col-start-1 land:row-start-3 land:mt-1 land:pt-0 land:self-start land:justify-self-center land:[&>*]:py-1">
+            2026-11-30：加「聯絡我們」（放 FAQ 後面）變 5 個。原本每個固定寬、文字置中，字長短不同
+            會讓字與字之間的空白不平均；改成不固定寬、每個左右各 9px，相鄰文字一律相距 18px，
+            整排約 335px，375 寬的手機放得下。 */}
+        <div className="mt-auto flex pt-[22px] text-[12px] font-normal leading-4 text-brown [&>*]:px-[9px] [&>*]:py-2 [&>*]:text-center land:col-start-1 land:row-start-3 land:mt-1 land:pt-0 land:self-start land:justify-self-center land:[&>*]:py-1">
           <a href="https://about.diula.co" target="_blank" rel="noopener noreferrer" className="underline">
             關於DiuLa!
           </a>
