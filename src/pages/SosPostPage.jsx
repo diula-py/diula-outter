@@ -27,7 +27,7 @@ import { CITY_ORDER, TAIWAN_REGIONS } from '../data/taiwanRegions'
 // 文案模版（對齊設計稿預覽頁）
 function buildText({ name, date, place, note }) {
   return [
-    `🔍 #協尋 遺失物：${name || '（未填）'}`,
+    `🔍 #遺失物協尋：${name || '（未填）'}`,
     `📅遺失日期：${(date || '').replaceAll('-', '/') || '（未填）'}`,
     `📍遺失地點：${place || '（未填）'}`,
     ...(note ? [`📝${note}`] : []),
