@@ -16,11 +16,12 @@ function MenuButton({ icon, label, onClick }) {
       type="button"
       onClick={onClick}
       className="flex h-[90px] w-full max-w-[350px] items-center justify-center gap-10 rounded-[50px] border border-black bg-card px-10 py-[30px] land:h-[72px] land:py-3 tab:max-w-[500px]
+                 lg:h-[93px] lg:max-w-none lg:justify-start lg:gap-[41px] lg:rounded-full lg:pl-[41px] lg:pr-6 lg:py-0
                  text-base font-medium text-brown transition hover:bg-[#eee8d7] active:scale-[.99]
                  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brown"
     >
       {icon}
-      <span className="w-20 text-center">{label}</span>
+      <span className="w-20 text-center lg:w-auto lg:text-left">{label}</span>
     </button>
   )
 }
@@ -155,7 +156,7 @@ export default function ProfilePage() {
               <UserRegularIcon className="h-8 w-8 shrink-0" />
               <h2 className="m-0 text-2xl font-normal text-brown">我的歷史紀錄</h2>
             </div>
-            <div className="flex w-full flex-col gap-6">
+            <div className="flex w-full flex-col gap-[25px]">
               <MenuButton icon={<CubesIcon className="h-10 w-10 shrink-0" />} label="我的遺失物" onClick={() => navigate('/my/lost')} />
               <MenuButton icon={<FolderIcon className="h-10 w-10 shrink-0" />} label="我的拾獲物" onClick={() => navigate('/my/found')} />
             </div>

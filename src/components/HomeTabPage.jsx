@@ -120,7 +120,7 @@ export default function HomeTabPage({ title, items, hero, tour }) {
           <DesktopHeroBanner heroes={[FIND_HERO, FOUND_HERO]} />
 
           <div className="cards-grid">
-            <div id="desktop-find-card" className="flex scroll-mt-24 flex-col items-start gap-[43px] rounded-[48px] border border-black bg-paper p-16 box-border">
+            <div id="desktop-find-card" className="flex scroll-mt-24 flex-col items-start gap-10 rounded-[48px] border border-black bg-paper p-16 box-border">
               <div className="flex items-center gap-3">
                 <img src={asset('/icons/search.png')} alt="" className="h-8 w-8 object-contain" />
                 <h2 className="m-0 text-[24px] font-bold leading-[30px] text-brown">尋找遺失物</h2>
@@ -130,7 +130,7 @@ export default function HomeTabPage({ title, items, hero, tour }) {
               </div>
             </div>
 
-            <div id="desktop-register-card" className="flex scroll-mt-24 flex-col items-start gap-[43px] rounded-[48px] border border-black bg-paper p-16 box-border">
+            <div id="desktop-register-card" className="flex scroll-mt-24 flex-col items-start gap-10 rounded-[48px] border border-black bg-paper p-16 box-border">
               <div className="flex items-center gap-3">
                 <img src={asset('/icons/hand.png')} alt="" className="h-8 w-8 object-contain" />
                 <h2 className="m-0 text-[24px] font-bold leading-[30px] text-brown">登錄拾獲物</h2>
