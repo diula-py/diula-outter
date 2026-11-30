@@ -97,10 +97,11 @@ export default function HomeTabPage({ title, items, hero, tour }) {
         )}
 
         {/* 內容欄 350 寬（窄螢幕左右各留 20）。橫式矮螢幕把按鈕排成兩欄，不然只有兩顆按鈕
-            堆疊起來也要捲動，違背 land: 本來要解決的問題。 */}
-        <section className="mt-[25px] w-[calc(100%-40px)] max-w-[350px] land:mt-[18px] land:w-full land:max-w-[700px] md:w-full md:max-w-[700px]">
+            堆疊起來也要捲動，違背 land: 本來要解決的問題。
+            平板（tab:）不排兩欄：膠囊直的一排，寬度跟上面的 hero 卡一樣 500。 */}
+        <section className="mt-[25px] w-[calc(100%-40px)] max-w-[350px] land:mt-[18px] land:w-full land:max-w-[700px] tab:max-w-[500px]">
           <SectionTitle onHelp={tour ? () => openTour(tour) : undefined} helpTour={tour ? `${tour}-help` : undefined}>{title}</SectionTitle>
-          <div className="mt-[15px] flex flex-col gap-5 land:grid land:grid-cols-2 land:items-stretch land:gap-4 md:grid md:grid-cols-2 md:items-stretch md:gap-4">
+          <div className="mt-[15px] flex flex-col gap-5 land:grid land:grid-cols-2 land:items-stretch land:gap-4">
             {items.map(renderItem)}
           </div>
         </section>
