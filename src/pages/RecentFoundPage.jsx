@@ -253,10 +253,11 @@ export default function RecentFoundPage() {
 
       <div ref={listRef} className="mt-3 flex w-[calc(100%-44px)] max-w-[350px] flex-col gap-5 md:max-w-[708px] md:grid md:grid-cols-2 md:items-start md:gap-[14px]">
         {loading && <LoadingInline className="md:col-span-full" />}
-        {!loading && error && <p className={note}>{error}</p>}
+        {/* 平板清單是 2 欄 grid：錯誤訊息／0 筆提示要跨兩欄才會置中，不然會縮在左欄 */}
+        {!loading && error && <p className={`${note} md:col-span-full`}>{error}</p>}
 
         {empty && (
-          <div className="flex flex-col items-center gap-4 py-10">
+          <div className="flex flex-col items-center gap-4 py-10 md:col-span-full">
             <DiulaPinIcon className="h-[72px] w-[33px] opacity-80" />
             <div className="flex flex-col items-center gap-1 text-center">
               <p className="text-base font-bold text-brown">目前無遺失物</p>
