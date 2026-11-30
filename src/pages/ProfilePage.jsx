@@ -8,6 +8,7 @@ import SectionTitle from '../components/SectionTitle'
 import { asset } from '../lib/asset'
 import { useAuth } from '../context/AuthContext'
 import FloatingStickers from '../components/FloatingStickers'
+import ContactDialog from '../components/ContactDialog'
 
 function MenuButton({ icon, label, onClick }) {
   return (
@@ -28,6 +29,7 @@ export default function ProfilePage() {
   const navigate = useNavigate()
   const { user, logout } = useAuth()
   const [confirmLogout, setConfirmLogout] = useState(false)
+  const [contactOpen, setContactOpen] = useState(false)
   // LINE / Google 頭貼是外部網址，離線或過期會抓不到 → 改顯示預設頭貼
   const [avatarBroken, setAvatarBroken] = useState(false)
   const avatarSrc = user?.photoURL && !avatarBroken ? user.photoURL : asset('/icons/icon_profile.png')
@@ -115,13 +117,17 @@ export default function ProfilePage() {
             約 32px；上方 pt 30 → 22 抵掉多出來的 padding，跟登出鈕的距離維持差不多。
             2026-11-23：橫放時原本這排自己佔第 4 列，頁面比畫面高、一進來剛好被浮動 TabBar 擋住。
             改成放在使用者卡正下方（第 3 列，跟登出鈕同一列、上緣對齊；使用者卡不再 row-span-2），
-            橫放的上下 padding 8 → 4px，整排落在 TabBar 上方。直式不受影響。 */}
-        <div className="mt-auto flex pt-[22px] text-[12px] font-normal leading-4 text-brown [&>*]:w-20 [&>*]:py-2 [&>*]:text-center land:col-start-1 land:row-start-3 land:mt-1 land:pt-0 land:self-start land:justify-self-center land:[&>*]:py-1 md:col-start-1 md:row-start-3 md:self-start md:justify-self-center">
+            橫放的上下 padding 8 → 4px，整排落在 TabBar 上方。直式不受影響。
+            2026-11-30：加「聯絡我們」（放 FAQ 後面）變 5 個，每個寬 80 → 64px，整排總寬維持 320px
+            不會在 375 寬的手機溢出。 */}
+        <div className="mt-auto flex pt-[22px] text-[12px] font-normal leading-4 text-brown [&>*]:w-16 [&>*]:py-2 [&>*]:text-center land:col-start-1 land:row-start-3 land:mt-1 land:pt-0 land:self-start land:justify-self-center land:[&>*]:py-1 md:col-start-1 md:row-start-3 md:self-start md:justify-self-center">
           <a href="https://about.diula.co" target="_blank" rel="noopener noreferrer" className="underline">
             關於DiuLa!
           </a>
           {/* 常見問題（2026-11-16 開會定案：原本的「使用教學」連結改成 FAQ，使用教學放在 FAQ 頁裡） */}
           <button type="button" onClick={() => navigate('/faq')} className="underline">FAQ</button>
+          {/* 聯絡我們：沿用登入頁「遇到問題嗎？」的彈窗（不直接 mailto，原因見 ContactDialog） */}
+          <button type="button" onClick={() => setContactOpen(true)} className="underline">聯絡我們</button>
           <button type="button" onClick={() => navigate('/terms')} className="underline">服務條款</button>
           <button type="button" onClick={() => navigate('/privacy')} className="underline">隱私權政策</button>
         </div>
@@ -170,6 +176,8 @@ export default function ProfilePage() {
         <div className="flex-1" aria-hidden="true" />
         <DesktopFooter />
       </div>
+
+      {contactOpen && <ContactDialog onClose={() => setContactOpen(false)} />}
 
       {/* 登出確認彈窗（inner logout-modal：300×251）——手機／桌機共用同一個 */}
       {confirmLogout && (
