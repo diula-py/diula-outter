@@ -3,12 +3,10 @@ import { useEffect, useState } from 'react'
 import { asset } from '../lib/asset'
 import { useAuth } from '../context/AuthContext'
 import { wakeSpring } from '../lib/api'
-import { WireDialog, DialogTitle, DialogButton } from '../components/DialogKit'
+import ContactDialog from '../components/ContactDialog'
 import TermsConsentModal from '../components/TermsConsentModal'
 import DesktopFooter from '../components/DesktopFooter'
 import { markConsented } from '../lib/termsConsent'
-
-const SUPPORT_EMAIL = 'diula.112ics@gmail.com'
 
 // 從同意彈窗點進條款頁、再按返回時，要重新打開彈窗並記得剛才按的是哪種登入
 const REOPEN_CONSENT_KEY = 'diula_reopen_consent'
@@ -20,28 +18,6 @@ function takeReopenConsent() {
     return p === 'line' || p === 'google' ? p : null
   } catch {
     return null
-  }
-}
-
-// 複製文字：先用 Clipboard API，不支援（舊瀏覽器、非 https）時退回 execCommand
-async function copyText(text) {
-  try {
-    await navigator.clipboard.writeText(text)
-    return true
-  } catch {
-    try {
-      const ta = document.createElement('textarea')
-      ta.value = text
-      ta.setAttribute('readonly', '')
-      ta.style.cssText = 'position:fixed;opacity:0'
-      document.body.appendChild(ta)
-      ta.select()
-      const ok = document.execCommand('copy')
-      ta.remove()
-      return ok
-    } catch {
-      return false
-    }
   }
 }
 
@@ -62,17 +38,10 @@ export default function LoginPage() {
   const location = useLocation()
   const [error, setError] = useState('')
   const [helpOpen, setHelpOpen] = useState(false)
-  const [copied, setCopied] = useState(false)
   // 每次按登入都先跳同意彈窗（同意記在人身上，見 lib/termsConsent.js）。
   // 等待同意條款的登入方式（'line' | 'google'）；有值時顯示同意彈窗
   const [pendingProvider, setPendingProvider] = useState(takeReopenConsent)
 
-  async function copyEmail() {
-    if (await copyText(SUPPORT_EMAIL)) {
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
-    }
-  }
 
   // 一進登入頁就先叫醒 Spring（diula-api）：LINE 登入跳去 LINE 再跳回來的這段時間，
   // 正好讓它把機開完。等回來才叫醒的話，換 custom token 那次請求會卡在冷啟動被瀏覽器砍掉。
@@ -237,19 +206,7 @@ export default function LoginPage() {
         />
       )}
 
-      {helpOpen && (
-        <WireDialog height={251} onClose={() => setHelpOpen(false)} label="遇到問題嗎">
-          <DialogTitle top={62} width={246}>遇到問題嗎？</DialogTitle>
-          <div className="absolute left-1/2 top-[94px] w-[246px] -translate-x-1/2 text-center text-xs font-normal leading-3 opacity-70">
-            請寄信給我們，會盡快回覆
-          </div>
-          <div className="absolute left-1/2 top-[116px] w-[246px] -translate-x-1/2 select-all text-center text-sm font-medium leading-4 text-brown">
-            {SUPPORT_EMAIL}
-          </div>
-          <DialogButton left={30} top={156} width={115} onClick={copyEmail}>{copied ? '已複製' : '複製信箱'}</DialogButton>
-          <DialogButton left={155} top={156} width={115} tone="blue" onClick={() => { window.location.href = `mailto:${SUPPORT_EMAIL}` }}>寄信</DialogButton>
-        </WireDialog>
-      )}
+      {helpOpen && <ContactDialog onClose={() => setHelpOpen(false)} />}
     </div>
   )
 }
