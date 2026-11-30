@@ -29,20 +29,28 @@ export default function DesktopTopNav() {
 
   return (
     <header className="relative hidden h-[78px] w-full bg-blue lg:block">
-      {/* 2026-11-30：logo 跟導覽連結各自疊一層滿版置中容器，不要共用同一組 max-w／留白——
-          logo 維持原本自己一組的 max-w-[1536px]+px-10（跟 Hero／卡片不同寬，所以寬螢幕時
-          logo 會比卡片左緣更靠邊，這是設計稿本來的樣子，不要為了「對齊」硬改成同一組）；
-          導覽連結（含 FAQ／關於DiuLa!）改用 Hero／卡片同一組 max-w-[1280px]+px-12，只取
-          它的「右邊界」，讓連結那排的右緣跟卡片右緣對齊——之前把兩層合併成同一組，會把
-          logo 也拖到卡片左緣（對齊到「D」），demo 稿是對齊到「a」，不是同一個位置。 */}
-      <div className="absolute inset-0 mx-auto flex w-full max-w-[1536px] items-center px-10">
+      {/* 2026-11-30：logo 用固定差距「掛」在 Hero／卡片左緣的左邊，不要用另一組 max-w
+          去湊——用兩組 max-w（1536 跟 1280）只有螢幕夠寬（超過 1536+80）兩邊都進入置中
+          狀態後才會拉開差距，螢幕沒那麼寬時（1280~1536 之間）卡片已經置中、logo 還貼齊
+          邊緣，差距反而縮水，使用者自己的螢幕量起來還是太近。改成直接用 calc／max 算：
+          logo 貼著卡片左緣往左固定 148px——這個數字是直接量 diula-logo-cropped.png
+          原始檔（1981×539）算出來的：「La」在 x=1076~1664，後面的放大鏡／驚嘆號圖案在
+          x=1733 才開始，1664 是「a」結束的地方；logo 顯示高度 48px 時整張圖等比縮放到
+          176.4px 寬，1664/1981×176.4≈148，所以卡片左緣要落在 logo 左緣往右 148px，
+          剛好卡在「a」跟驚嘆號中間的空隙，不是用螢幕截圖目測量出來的。螢幕窄到卡片都
+          還沒置中時（vw<1560px 左右）就讓 logo 貼邊（min 2.5rem，等於原本 px-10），
+          不會貼出螢幕外。 */}
+      <Link
+        to="/"
+        aria-label="回首頁"
+        className="absolute top-1/2 -translate-y-1/2"
+        style={{ left: 'max(2.5rem, calc(max(0px, (100vw - 1280px) / 2) - 100px))' }}
+      >
         {/* diula-logo.png 是正方形畫布、文字只佔中間一小條，直接設高度幾乎看不到字——
             改用裁過的 diula-logo-cropped.png（跟 HomePage hero 插圖同一張），高度才吃得到。
             點 logo 回首頁是一般網站慣例，手機版沒有對應元件所以不用管那邊。 */}
-        <Link to="/" aria-label="回首頁">
-          <img src={asset('/icons/diula-logo-cropped.png')} alt="DiuLa!" className="h-12" />
-        </Link>
-      </div>
+        <img src={asset('/icons/diula-logo-cropped.png')} alt="DiuLa!" className="h-12" />
+      </Link>
       <div className="absolute inset-0 mx-auto flex w-full max-w-[1280px] items-center justify-end px-12">
         <nav className="flex items-center gap-8">
           {NAV_ITEMS.map((item) => {
