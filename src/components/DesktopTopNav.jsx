@@ -28,17 +28,22 @@ export default function DesktopTopNav() {
   const location = useLocation()
 
   return (
-    <header className="hidden h-[78px] w-full bg-blue lg:flex lg:justify-center">
-      {/* 2026-11-29：加了 FAQ／關於DiuLa! 之後，導覽列原本自己一組的 max-w-[1536px]+px-10
-          跟下面 Hero／卡片用的 max-w-[1280px]+px-12 對不起來——寬螢幕時 logo 和卡片左緣
-          不同一條線。改成跟 Hero／卡片同一組寬度+留白，logo（左）、卡片（右）兩側都對齊。 */}
-      <div className="flex w-full max-w-[1280px] items-center justify-between px-12">
+    <header className="relative hidden h-[78px] w-full bg-blue lg:block">
+      {/* 2026-11-30：logo 跟導覽連結各自疊一層滿版置中容器，不要共用同一組 max-w／留白——
+          logo 維持原本自己一組的 max-w-[1536px]+px-10（跟 Hero／卡片不同寬，所以寬螢幕時
+          logo 會比卡片左緣更靠邊，這是設計稿本來的樣子，不要為了「對齊」硬改成同一組）；
+          導覽連結（含 FAQ／關於DiuLa!）改用 Hero／卡片同一組 max-w-[1280px]+px-12，只取
+          它的「右邊界」，讓連結那排的右緣跟卡片右緣對齊——之前把兩層合併成同一組，會把
+          logo 也拖到卡片左緣（對齊到「D」），demo 稿是對齊到「a」，不是同一個位置。 */}
+      <div className="absolute inset-0 mx-auto flex w-full max-w-[1536px] items-center px-10">
         {/* diula-logo.png 是正方形畫布、文字只佔中間一小條，直接設高度幾乎看不到字——
             改用裁過的 diula-logo-cropped.png（跟 HomePage hero 插圖同一張），高度才吃得到。
             點 logo 回首頁是一般網站慣例，手機版沒有對應元件所以不用管那邊。 */}
         <Link to="/" aria-label="回首頁">
           <img src={asset('/icons/diula-logo-cropped.png')} alt="DiuLa!" className="h-12" />
         </Link>
+      </div>
+      <div className="absolute inset-0 mx-auto flex w-full max-w-[1280px] items-center justify-end px-12">
         <nav className="flex items-center gap-8">
           {NAV_ITEMS.map((item) => {
             const isActive = item.activePaths.includes(location.pathname)
