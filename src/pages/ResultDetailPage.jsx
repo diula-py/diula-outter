@@ -210,7 +210,7 @@ export default function ResultDetailPage() {
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-[70px] w-full items-center justify-center rounded-full border-2 border-black bg-card text-lg font-medium text-brown no-underline transition hover:brightness-[.98]"
+                className="flex h-[70px] w-full items-center justify-center rounded-full border border-black bg-card text-lg font-medium text-brown no-underline transition hover:brightness-[.98]"
               >
                 {link.label}
               </a>

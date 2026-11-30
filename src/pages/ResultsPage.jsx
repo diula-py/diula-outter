@@ -304,7 +304,7 @@ export default function ResultsPage() {
                 aria-pressed={active}
                 aria-label={s.label}
                 className={`box-border flex h-14 min-w-[114px] items-center justify-center rounded-full px-10 text-base text-brown
-                  ${active ? 'border-2 border-black bg-card font-medium' : 'border border-black bg-[#F5F5F5] font-normal'}`}
+                  ${active ? 'border border-black bg-card font-medium' : 'border border-black bg-[#F5F5F5] font-normal'}`}
               >
                 {isDiula ? (
                   <img src={asset('/icons/diula-logo-cropped.png')} alt="" aria-hidden="true" className="h-5 w-auto max-w-[60px] object-contain" />
