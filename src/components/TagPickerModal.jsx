@@ -41,6 +41,7 @@ export default function TagPickerModal({ open, value, onClose, onConfirm, taxono
     })
 
   // inner .modal-tag：高 30、padding 10 20、間距 8、12/400、白底黑框；已選＝藍底
+  // 平板（tab:）彈窗在 FormPage 外面、不會跟著頁面 zoom，所以自己 zoom 1.5（跟手機版等比例放大）。
   // 桌機版（lg:）整個放大：chip 高 40、字 16、左右 24，彈窗寬 640，桌機大螢幕上才不會顯得太小。
   const chip = (on) =>
     `box-border inline-flex h-[30px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[50px] border-black px-5 py-[10px] text-xs font-normal leading-3 text-brown lg:h-10 lg:px-6 lg:text-base lg:leading-4 ${on ? 'border-[1.5px] bg-blue' : 'border bg-white'}`
@@ -49,7 +50,7 @@ export default function TagPickerModal({ open, value, onClose, onConfirm, taxono
     <div className="fixed inset-0 z-[1000] flex items-center justify-center" onClick={onClose}>
       <Backdrop />
       <div
-        className="relative flex max-h-[80vh] w-[calc(100vw-20px)] max-w-[300px] flex-col overflow-hidden rounded-[10px] bg-card shadow-[0_4px_4px_rgba(0,0,0,0.25)] lg:max-h-[85vh] lg:w-[640px] lg:max-w-[calc(100vw-80px)] lg:rounded-[16px]"
+        className="relative flex max-h-[80vh] w-[calc(100vw-20px)] max-w-[300px] flex-col overflow-hidden rounded-[10px] bg-card shadow-[0_4px_4px_rgba(0,0,0,0.25)] tab:max-h-[calc(80vh/1.5)] tab:[zoom:1.5] lg:max-h-[85vh] lg:w-[640px] lg:max-w-[calc(100vw-80px)] lg:rounded-[16px]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* header：X（左）／打勾（右，未選時淡灰 50%）／「已選標籤」置中／已選 chip */}
