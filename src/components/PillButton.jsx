@@ -11,7 +11,7 @@
  *   全部按鈕都同一個樣式，拿掉了（見 git log，這段 UI 討論沒有另外留文件記錄）。
  *
  * 2026-12 桌機版（lg:）：照首頁 Banner／卡片改版規格補 lg: 尺寸——93px 高、2px 黑框、
- * 底色 #F0ECDC（hover #EBE2D0＋邊框變 #3E2411）、左 padding 41px、icon 縮到 28px、
+ * 底色 #F0ECDC（hover #EBE2D0＋邊框變 #3E2411）、左 padding 41px、icon 縮到 28px（2026-11-30 使用者要求改回跟手機一樣 40px）、
  * icon 與文字間距 41px、文字 16px/700/#3E2411。
  * 2026-11-30 使用者調整：框改 1px 品牌咖啡色（#492c13）、文字改 500／#492c13（跟個人頁按鈕同字重）。規格書兩張卡片的按鈕是同一個樣式
  * （不像舊版黑框／咖啡框分開），所以拿掉 lgBorder 的顏色切換，兩張卡片都吃這組。
@@ -30,7 +30,7 @@ const BASE_CLASS =
 function Inner({ icon, label }) {
   return (
     <>
-      <img src={icon} alt="" aria-hidden="true" className="h-10 w-10 shrink-0 object-contain lg:h-7 lg:w-7" />
+      <img src={icon} alt="" aria-hidden="true" className="h-10 w-10 shrink-0 object-contain" />
       <span>{label}</span>
     </>
   )
