@@ -102,6 +102,17 @@ body {
   /* Flat Design 2.0 — 全站零陰影 */
 }
 
+/* 平板（同 tab: variant 的條件）：表單／詳情頁用 CSS zoom 1.5 整頁放大。iPad Safari 在
+   text-size-adjust 設百分比時，字級會略過 zoom（框放大了、字沒放大），只有原生 <select> 會放大，
+   結果日期、按鈕字太小、下拉選單字太大（2026-11-30 iPad Air 實機截圖）。平板不需要防 iPhone
+   橫放自動放大字，這裡改成 none，讓字跟著 zoom 一起放大。 */
+@media (min-width: 768px) and (max-width: 1023.98px) and (min-height: 541px) {
+  body {
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+  }
+}
+
 /* 關掉整頁橡皮筋回彈：硬拉時 header 會被拖離頂端的狀態列色帶（StatusBarColor），中間露出白底。
    真正捲動的是整份文件，所以要設在 html／body，設在 #root 沒有作用。 */
 html,
