@@ -15,7 +15,7 @@ function MenuButton({ icon, label, onClick }) {
     <button
       type="button"
       onClick={onClick}
-      className="flex h-[90px] w-full max-w-[350px] items-center justify-center gap-10 rounded-[50px] border border-black bg-card px-10 py-[30px] land:h-[72px] land:py-3
+      className="flex h-[90px] w-full max-w-[350px] items-center justify-center gap-10 rounded-[50px] border border-black bg-card px-10 py-[30px] land:h-[72px] land:py-3 tab:max-w-[500px]
                  text-base font-medium text-brown transition hover:bg-[#eee8d7] active:scale-[.99]
                  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brown"
     >
@@ -48,15 +48,14 @@ export default function ProfilePage() {
     {/* 背景漂浮貼紙：fixed、z-index -1，在內容後面（見 FloatingStickers 註解） */}
     <FloatingStickers />
     <div className="flex flex-1 flex-col items-center">
-      {/* ======== 手機／手機橫放：維持原本版型，桌機（lg:）整個藏起來 ======== */}
+      {/* ======== 手機／手機橫放：維持原本版型，桌機（lg:）整個藏起來 ========
+          平板直放（tab:）跟手機版一樣直的一排，不排兩欄；卡片／按鈕寬 500，跟尋找／拾獲分頁一致 */}
       <div className="flex flex-1 w-full flex-col items-center
                       land:grid land:grid-cols-[repeat(2,minmax(0,340px))] land:content-start land:items-start land:justify-center land:gap-x-7
-                      md:grid md:grid-cols-[repeat(2,minmax(0,340px))] md:content-start md:items-start md:justify-center md:gap-x-7
                       lg:hidden">
         {/* 藍色 header 100px + logo 106×35，跟尋找／拾獲分頁同一套（設計稿 Group 17），切換分頁不跳動 */}
         <header className="safe-header flex w-full items-end justify-center rounded-b-[20px] bg-blue pb-[10px] [--header-h:100px]
-                           land:col-span-full land:mx-[calc(50%-50vw)] land:w-screen land:[--header-h:76px]
-                           md:col-span-full md:mx-[calc(50%-50vw)] md:w-screen">
+                           land:col-span-full land:mx-[calc(50%-50vw)] land:w-screen land:[--header-h:76px]">
           <div className="flex h-[35px] w-[106px] items-center justify-center overflow-hidden">
             <img src={asset('/icons/diula-logo.png')} alt="DiuLa!" className="w-full" />
           </div>
@@ -64,8 +63,7 @@ export default function ProfilePage() {
 
         {/* 使用者卡：350×190、置中、header 下 18；1px 咖啡框；頭像 70、間距 20、名稱 16/500、編號 12/500 行高 13（設計稿 Frame 74） */}
         <div className="mt-[18px] flex h-[190px] w-[calc(100%-43px)] max-w-[350px] flex-col items-center justify-center gap-5 rounded-[20px] border border-brown bg-[#f9f7f0] px-5 py-[30px]
-                        land:col-start-1 land:mt-[18px] land:h-auto land:w-full land:max-w-none land:gap-3 land:py-5 land:self-auto
-                        md:col-start-1 md:h-auto md:w-full md:max-w-none md:self-auto">
+                        land:col-start-1 land:mt-[18px] land:h-auto land:w-full land:max-w-none land:gap-3 land:py-5 land:self-auto tab:max-w-[500px]">
           <div className="flex h-[70px] w-[70px] shrink-0 items-center justify-center overflow-hidden rounded-full border border-black bg-white">
             <img src={avatarSrc} alt="大頭貼" onError={() => setAvatarBroken(true)} className="h-full w-full object-cover" />
           </div>
@@ -81,8 +79,8 @@ export default function ProfilePage() {
         {/* 2026-11-20：補上跟電腦版一樣的「我的歷史紀錄」標題，形式同尋找／拾獲分頁的 SectionTitle
             （不放問號鈕）。間距照那兩頁：卡片下 25 放標題、標題下 15 接按鈕（原本卡片到按鈕 60）。 */}
         <div className="mt-[25px] flex w-full flex-col items-center px-[21px]
-                        land:col-start-2 land:mt-[18px] land:px-0 land:self-auto md:col-start-2 md:self-auto">
-          <div className="w-full max-w-[350px]">
+                        land:col-start-2 land:mt-[18px] land:px-0 land:self-auto">
+          <div className="w-full max-w-[350px] tab:max-w-[500px]">
             <SectionTitle>我的歷史紀錄</SectionTitle>
           </div>
           <div className="mt-[15px] flex w-full flex-col items-center gap-5 land:gap-[10px]">
@@ -105,7 +103,7 @@ export default function ProfilePage() {
           type="button"
           onClick={() => setConfirmLogout(true)}
           className="mt-[30px] ml-px h-10 w-[110px] rounded-[50px] border border-black bg-input text-base font-medium text-brown
-                     land:col-start-2 land:mt-1 land:justify-self-center md:col-start-2 md:justify-self-center
+                     land:col-start-2 land:mt-1 land:justify-self-center
                      transition hover:bg-[#ececec] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brown"
         >
           登出
@@ -120,7 +118,7 @@ export default function ProfilePage() {
             橫放的上下 padding 8 → 4px，整排落在 TabBar 上方。直式不受影響。
             2026-11-30：加「聯絡我們」（放 FAQ 後面）變 5 個，每個寬 80 → 64px，整排總寬維持 320px
             不會在 375 寬的手機溢出。 */}
-        <div className="mt-auto flex pt-[22px] text-[12px] font-normal leading-4 text-brown [&>*]:w-16 [&>*]:py-2 [&>*]:text-center land:col-start-1 land:row-start-3 land:mt-1 land:pt-0 land:self-start land:justify-self-center land:[&>*]:py-1 md:col-start-1 md:row-start-3 md:self-start md:justify-self-center">
+        <div className="mt-auto flex pt-[22px] text-[12px] font-normal leading-4 text-brown [&>*]:w-16 [&>*]:py-2 [&>*]:text-center land:col-start-1 land:row-start-3 land:mt-1 land:pt-0 land:self-start land:justify-self-center land:[&>*]:py-1">
           <a href="https://about.diula.co" target="_blank" rel="noopener noreferrer" className="underline">
             關於DiuLa!
           </a>
