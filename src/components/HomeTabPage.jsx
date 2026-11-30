@@ -122,7 +122,7 @@ export default function HomeTabPage({ title, items, hero, tour }) {
             <div id="desktop-find-card" className="flex scroll-mt-24 flex-col items-start gap-[43px] rounded-[48px] border border-black bg-paper p-16 box-border">
               <div className="flex items-center gap-3">
                 <img src={asset('/icons/search.png')} alt="" className="h-8 w-8 object-contain" />
-                <h2 className="m-0 text-[24px] font-medium leading-[30px] text-[#2F1E0B]">尋找遺失物</h2>
+                <h2 className="m-0 text-[24px] font-normal leading-[30px] text-brown">尋找遺失物</h2>
               </div>
               <div className="flex w-full flex-col gap-[25px]">
                 {FIND_ITEMS.map((item) => renderItem(item))}
@@ -132,7 +132,7 @@ export default function HomeTabPage({ title, items, hero, tour }) {
             <div id="desktop-register-card" className="flex scroll-mt-24 flex-col items-start gap-[43px] rounded-[48px] border border-black bg-paper p-16 box-border">
               <div className="flex items-center gap-3">
                 <img src={asset('/icons/hand.png')} alt="" className="h-8 w-8 object-contain" />
-                <h2 className="m-0 text-[24px] font-medium leading-[30px] text-[#2F1E0B]">登錄拾獲物</h2>
+                <h2 className="m-0 text-[24px] font-normal leading-[30px] text-brown">登錄拾獲物</h2>
               </div>
               <div className="flex w-full flex-col gap-[25px]">
                 {REGISTER_ITEMS.map((item) => renderItem(item))}
