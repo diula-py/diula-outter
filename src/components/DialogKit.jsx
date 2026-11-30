@@ -94,35 +94,14 @@ export function DialogButton({ left, top, width, height = 60, tone = 'white', si
   )
 }
 
-/**
- * inner 的 found-modal（我找到了確認）：白底圓角 16、padding 24、寬 80% 最大 300，
- * 標題 20/700、說明 12 灰、兩顆按鈕（取消＝白底淺灰框、確定＝深褐底白字）。無陰影。
- */
+/** 我找到了確認：版型照 DeleteConfirmModal（米色 300×251、左上 X、是（白）／否（藍））。 */
 export function ConfirmFoundModal({ onCancel, onConfirm, busy }) {
   return (
-    <Overlay onClose={onCancel}>
-      <div role="dialog" aria-modal="true" aria-label="確認已找到？" className="box-border w-[min(348px,calc(80vw+48px))] rounded-2xl bg-white p-6 text-center">
-        <div className="mb-2 text-xl font-bold">確認已找到？</div>
-        <div className="mb-6 text-xs font-normal text-[#888]">若確認已找到，該筆協尋記錄將結束</div>
-        <div className="flex gap-3">
-          <button
-            type="button"
-            onClick={onCancel}
-            className="box-border flex-1 rounded-3xl border border-[#E0E0E0] bg-white px-6 py-3 text-sm font-bold text-brown"
-          >
-            取消
-          </button>
-          <button
-            type="button"
-            onClick={onConfirm}
-            disabled={busy}
-            className="flex-1 rounded-3xl bg-[#492C13] px-6 py-3 text-sm font-bold text-white disabled:opacity-60"
-          >
-            {busy ? '更新中…' : '確定'}
-          </button>
-        </div>
-      </div>
-    </Overlay>
+    <WireDialog height={251} onClose={onCancel} label="確認已找到">
+      <DialogTitle top={99} width={220}>確認已找到？</DialogTitle>
+      <DialogButton left={41} top={146} width={90} onClick={onConfirm} disabled={busy}>{busy ? '更新中…' : '是'}</DialogButton>
+      <DialogButton left={170} top={146} width={90} tone="blue" onClick={onCancel}>否</DialogButton>
+    </WireDialog>
   )
 }
 
