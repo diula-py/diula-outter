@@ -111,7 +111,7 @@
   transition: background-color .15s ease;
 }
 .hero-arrow:hover {
-  background: #F0ECDC;
+  background: #F3F0E1;
 }
 .hero-arrow--prev { left: -32px; }
 .hero-arrow--next { right: -32px; }
