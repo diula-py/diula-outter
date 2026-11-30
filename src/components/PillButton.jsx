@@ -10,33 +10,33 @@
  * 2026-11：原本試過加 primary 讓其中一顆變實色底當主要 CTA，使用者確認照設計稿的 CSS
  *   全部按鈕都同一個樣式，拿掉了（見 git log，這段 UI 討論沒有另外留文件記錄）。
  *
- * 2026-11 桌機版（lg:）：照 Figma 桌機設計稿的「首頁」CSS 補 lg: 尺寸——94px 高、
- * 2px 框、30px/40px padding、icon 縮到 30px。設計稿裡「尋找遺失物」卡片按鈕是黑框，
- * 「登錄拾獲物」卡片是咖啡框，用 lgBorder prop 切換（預設黑框）。
+ * 2026-12 桌機版（lg:）：照首頁 Banner／卡片改版規格補 lg: 尺寸——93px 高、2px 黑框、
+ * 底色 #F0ECDC（hover #EBE2D0＋邊框變 #3E2411）、左 padding 41px、icon 縮到 28px、
+ * icon 與文字間距 41px、文字 16px/700/#3E2411。規格書兩張卡片的按鈕是同一個樣式
+ * （不像舊版黑框／咖啡框分開），所以拿掉 lgBorder 的顏色切換，兩張卡片都吃這組。
+ * ≤600px（規格書定義的子斷點，目前整塊卡在 lg:≥1024 才顯示，所以實際上摸不到，
+ * 先做好等之後開放更窄寬度時生效）：icon／文字間距縮到 20px、左 padding 縮到 24px。
  */
 const BASE_CLASS =
   'flex h-[90px] w-full items-center gap-5 rounded-[50px] px-5 min-[380px]:gap-10 min-[380px]:px-10 land:h-[88px] land:py-5 ' +
-  'lg:h-[94px] lg:gap-10 lg:border-2 lg:px-10 lg:py-[30px] ' +
+  'lg:h-[93px] lg:gap-[41px] lg:rounded-full lg:border-2 lg:border-black lg:bg-[#F0ECDC] lg:pl-[41px] lg:pr-6 lg:py-0 ' +
+  'lg:text-base lg:font-bold lg:text-[#3E2411] ' +
+  '[@media(max-width:600px)]:lg:gap-5 [@media(max-width:600px)]:lg:pl-6 ' +
   'border border-brown bg-card text-base font-medium text-brown no-underline ' +
-  'transition hover:bg-[#eee8d7] active:scale-[.985] ' +
+  'transition hover:bg-[#eee8d7] lg:hover:border-[#3E2411] lg:hover:bg-[#EBE2D0] active:scale-[.985] ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brown'
-
-const LG_BORDER_CLASS = {
-  black: 'lg:border-black',
-  brown: 'lg:border-[#482B12]',
-}
 
 function Inner({ icon, label }) {
   return (
     <>
-      <img src={icon} alt="" aria-hidden="true" className="h-10 w-10 shrink-0 object-contain lg:h-[30px] lg:w-[30px]" />
+      <img src={icon} alt="" aria-hidden="true" className="h-10 w-10 shrink-0 object-contain lg:h-7 lg:w-7" />
       <span>{label}</span>
     </>
   )
 }
 
-export default function PillButton({ icon, label, onClick, href, external, dimmed, lgBorder = 'black', tour }) {
-  const className = `${BASE_CLASS} ${LG_BORDER_CLASS[lgBorder]}`
+export default function PillButton({ icon, label, onClick, href, external, dimmed, tour }) {
+  const className = BASE_CLASS
 
   if (href) {
     return (

@@ -73,6 +73,80 @@ export function WandSparkleIcon({ className }) {
   )
 }
 
+/**
+ * 2026-12 桌機版首頁 Banner 特色標籤用的線條圖示：跟其他 icon 不同，這組是手畫的
+ * inline SVG（stroke=currentColor，不是固定色 PNG）——Banner 標籤規格要求「16px 線條
+ * 圖示（stroke #6B5538）」，顏色要跟著文字走，PNG 素材沒有對應的這幾個圖案可用。
+ * 用法：<ClockIcon className="h-4 w-4" />，顏色由外層 text-[...] 決定。
+ */
+function LineIcon({ className, children }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {children}
+    </svg>
+  )
+}
+
+export function ClockIcon(props) {
+  return (
+    <LineIcon {...props}>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 7.5V12l3.2 1.8" />
+    </LineIcon>
+  )
+}
+
+export function RefreshIcon(props) {
+  return (
+    <LineIcon {...props}>
+      <path d="M4.5 12a7.5 7.5 0 0 1 13-5.1l1.5 1.5" />
+      <path d="M19 4.8v3.6h-3.6" />
+      <path d="M19.5 12a7.5 7.5 0 0 1-13 5.1L5 15.6" />
+      <path d="M5 19.2v-3.6h3.6" />
+    </LineIcon>
+  )
+}
+
+export function PeopleIcon(props) {
+  return (
+    <LineIcon {...props}>
+      <circle cx="9" cy="8.2" r="2.7" />
+      <path d="M3.8 18.5c.6-3 2.6-4.8 5.2-4.8s4.6 1.8 5.2 4.8" />
+      <circle cx="16.3" cy="9" r="2.1" />
+      <path d="M14.8 13.9c1.9.3 3.3 1.8 3.8 4.3" />
+    </LineIcon>
+  )
+}
+
+export function ShieldCheckIcon(props) {
+  return (
+    <LineIcon {...props}>
+      <path d="M12 3.3l6.3 2.5v5.3c0 4.1-2.7 6.9-6.3 8.1-3.6-1.2-6.3-4-6.3-8.1V5.8L12 3.3z" />
+      <path d="M9 12.2l2.1 2.1 3.9-4.3" />
+    </LineIcon>
+  )
+}
+
+export function BuildingIcon(props) {
+  return (
+    <LineIcon {...props}>
+      <path d="M4 20.5h16" />
+      <path d="M5.5 20.5V9.3L12 4.5l6.5 4.8v11.2" />
+      <path d="M9.8 20.5v-5.2h4.4v5.2" />
+    </LineIcon>
+  )
+}
+
 export function PlusIcon(props) {
   return <Icon src="/icons/plus.png" {...props} />
 }

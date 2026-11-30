@@ -1,4 +1,5 @@
 import { asset } from './asset'
+import { ClockIcon, RefreshIcon, PeopleIcon, ShieldCheckIcon, BuildingIcon } from '../components/icons'
 
 // 「尋找」手機版插圖 hero：HomePage.jsx 用它當 hero，桌機版合併頁（HomeTabPage.jsx
 // 的 lg: 區塊）的輪播也用同一份，兩邊視覺要一模一樣。
@@ -19,7 +20,18 @@ export const FIND_HERO = {
     title: ['東西不見了', '別擔心'],
     logo: asset('/icons/diula-logo-cropped.png'),
     subtitle: '是你與失物重逢的捷徑',
-    tagline: '省時省力｜自動尋找｜擴大協尋',
+    // 2026-12 桌機版 Banner 改版：底色、特色標籤（取代原本 tagline 純文字）、插圖尺寸
+    // 都是新規格，跟手機版的 bg／tagline 分開存，不要互相影響。
+    bg: '#FCECCE',
+    tagsLayout: 'row',
+    tagStyle: { bg: '#FFF8EA', border: '#E6D2AA' },
+    tags: [
+      { Icon: ClockIcon, label: '省時省力' },
+      { Icon: RefreshIcon, label: '自動尋找' },
+      { Icon: PeopleIcon, label: '擴大協尋' },
+    ],
+    illustration: { width: 330 },
+    dotLabel: '尋找遺失物',
   },
 }
 
@@ -38,6 +50,14 @@ export const FOUND_HERO = {
   desktop: {
     title: ['拾獲物品', '輕鬆快速登錄'],
     subtitle: '做好事，也將收穫好事！',
-    tagline: '證件個資打碼，保護失主隱私，登錄物品後送交鄰近機關單位',
+    bg: '#EAE9D7',
+    tagsLayout: 'column',
+    tagStyle: { bg: '#F7F6EC', border: '#D4D1BA' },
+    tags: [
+      { Icon: ShieldCheckIcon, label: '證件個資打碼，保護失主隱私' },
+      { Icon: BuildingIcon, label: '登錄物品後送交鄰近機關單位' },
+    ],
+    illustration: { height: 312 },
+    dotLabel: '登錄拾獲物',
   },
 }
