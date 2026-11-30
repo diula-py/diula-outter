@@ -59,12 +59,26 @@ function usePrefersReducedMotion() {
   return reduced
 }
 
+/**
+ * 循環輪播：箭頭方向要跟畫面滑動方向一致——按「下一張」不管有沒有繞回第一張，
+ * 畫面都要繼續往左滑（不能最後一張按下一張卻往右滑回去，方向相反會很怪）。
+ * 做法：track 前後各多放一張複製的首／尾卡片（[尾, 原本N張, 首]），按到複製卡片
+ * 那一瞬間（還是往同一個方向滑過去）再趁 transition 結束、畫面已經是複製卡片
+ * （跟真卡片長得一樣）時，偷偷把 transform 無動畫跳回對應的真卡片位置，使用者
+ * 看不出來接點在哪。
+ */
 export default function DesktopHeroBanner({ heroes }) {
   const frameRef = useRef(null)
-  const [index, setIndex] = useState(0)
+  const n = heroes.length
+  const [index, setIndex] = useState(0) // 真正的邏輯頁（給下面圓點用）
+  const [pos, setPos] = useState(1) // track 裡的實際格數（0＝複製的尾，1..n＝真卡片，n+1＝複製的首）
+  const [animate, setAnimate] = useState(true)
+  const [busy, setBusy] = useState(false)
   const [slideWidth, setSlideWidth] = useState(0)
   const reducedMotion = usePrefersReducedMotion()
   const GAP = 24
+
+  const extended = [heroes[n - 1], ...heroes, heroes[0]]
 
   useEffect(() => {
     const el = frameRef.current
@@ -76,8 +90,30 @@ export default function DesktopHeroBanner({ heroes }) {
     return () => ro.disconnect()
   }, [])
 
-  function goTo(i) {
-    setIndex((i + heroes.length) % heroes.length)
+  function goToIndex(i) {
+    if (busy) return
+    const wrapped = (i + n) % n
+    setBusy(true)
+    setAnimate(true)
+    setIndex(wrapped)
+    setPos(wrapped + 1)
+  }
+
+  function step(delta) {
+    if (busy) return
+    setBusy(true)
+    setAnimate(true)
+    setIndex((i) => (i + delta + n) % n)
+    setPos((p) => p + delta)
+  }
+
+  // 滑到複製卡片那格之後，趁 transition 結束（還沒畫下一幀）把動畫關掉、
+  // 瞬間跳回對應的真卡片格——複製卡片跟真卡片長得一模一樣，使用者看不出來跳過。
+  function handleTransitionEnd(e) {
+    if (e.target !== e.currentTarget) return
+    if (pos === 0) { setAnimate(false); setPos(n) }
+    else if (pos === n + 1) { setAnimate(false); setPos(1) }
+    setBusy(false)
   }
 
   return (
@@ -85,23 +121,28 @@ export default function DesktopHeroBanner({ heroes }) {
       <div ref={frameRef} className="w-full overflow-hidden">
         <div
           className="hero-track"
+          onTransitionEnd={handleTransitionEnd}
           style={{
             gap: `${GAP}px`,
-            transform: `translateX(-${index * (slideWidth + GAP)}px)`,
-            transition: reducedMotion ? 'none' : 'transform .55s cubic-bezier(.4,0,.2,1)',
+            transform: `translateX(-${pos * (slideWidth + GAP)}px)`,
+            transition: reducedMotion || !animate ? 'none' : 'transform .55s cubic-bezier(.4,0,.2,1)',
           }}
         >
-          {heroes.map((hero, i) => (
-            <div
-              key={hero.desktop.dotLabel}
-              className="shrink-0"
-              style={{ width: slideWidth || '100%' }}
-              aria-hidden={i !== index}
-              inert={i !== index}
-            >
-              <DesktopHeroSlide hero={hero} headingTag={i === 0 ? 'h1' : 'h2'} />
-            </div>
-          ))}
+          {extended.map((hero, i) => {
+            const isClone = i === 0 || i === n + 1
+            const origIdx = i === 0 ? n - 1 : i === n + 1 ? 0 : i - 1
+            return (
+              <div
+                key={i}
+                className="shrink-0"
+                style={{ width: slideWidth || '100%' }}
+                aria-hidden={isClone || origIdx !== index}
+                inert={isClone || origIdx !== index}
+              >
+                <DesktopHeroSlide hero={hero} headingTag={!isClone && origIdx === 0 ? 'h1' : 'h2'} />
+              </div>
+            )
+          })}
         </div>
       </div>
 
@@ -113,7 +154,7 @@ export default function DesktopHeroBanner({ heroes }) {
             className="hero-dot"
             aria-current={i === index}
             aria-label={`第 ${i + 1} 張：${hero.desktop.dotLabel}`}
-            onClick={() => goTo(i)}
+            onClick={() => goToIndex(i)}
           />
         ))}
       </div>
@@ -121,7 +162,7 @@ export default function DesktopHeroBanner({ heroes }) {
       <button
         type="button"
         aria-label="上一張"
-        onClick={() => goTo(index - 1)}
+        onClick={() => step(-1)}
         className="hero-arrow hero-arrow--prev"
       >
         <ChevronLeftIcon className="h-5 w-5" />
@@ -129,7 +170,7 @@ export default function DesktopHeroBanner({ heroes }) {
       <button
         type="button"
         aria-label="下一張"
-        onClick={() => goTo(index + 1)}
+        onClick={() => step(1)}
         className="hero-arrow hero-arrow--next"
       >
         <ChevronLeftIcon className="h-5 w-5 -scale-x-100" />
