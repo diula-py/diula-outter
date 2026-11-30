@@ -3,7 +3,7 @@ import { ChevronDownIcon } from './icons'
 
 /**
  * 「回到頂部」圓鈕（比對結果頁、Threads 尋找遺失物頁共用）：白底 50×50、黑框、陰影，
- * 右緣對齊卡片欄（340）。往下滑超過一個螢幕高才淡入，回到一個螢幕高以內就收起；點了平滑捲回頂端。
+ * 右緣對齊卡片欄（340）。往下滑超過一個螢幕高（頁面太短時改成可捲距離的一半）才淡入，往回捲就收起；點了平滑捲回頂端。
  * bottomClass：離視窗底部多高（要寫完整的 Tailwind class，Tailwind 才產得出來）。
  * widthClass：外層容器的寬度／內距（預設手機版卡片欄 340），桌機版呼叫端可以傳
  * 1280 置中欄的寬度＋px-10，讓按鈕跟著貼齊內容欄右緣，不用為了桌機另外寫一顆。
@@ -15,7 +15,10 @@ export default function BackToTopButton({ bottomClass, widthClass = 'w-[calc(100
   const show = scrolled && !forceHide
   useEffect(() => {
     function check() {
-      setScrolled(window.scrollY > window.innerHeight)
+      // 平板／手機橫放清單是 2 欄，頁面只有手機版一半高，常常根本捲不到「一個螢幕高」→ 按鈕永遠不出現。
+      // 所以門檻取「一個螢幕高」和「可捲距離的一半」較小的那個：長頁面跟原本一樣，短頁面捲過一半就出現。
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight
+      setScrolled(maxScroll > 0 && window.scrollY > Math.min(window.innerHeight, maxScroll / 2))
     }
     check()
     window.addEventListener('scroll', check, { passive: true })
