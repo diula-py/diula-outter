@@ -9,7 +9,7 @@
   width: 100%;
   height: 400px;
   box-sizing: border-box;
-  border: 1px solid #3E2413;
+  border: 1px solid #492C13;
   border-radius: 40px;
   overflow: hidden;
   display: grid;
@@ -33,7 +33,7 @@
   font-weight: 700;
   letter-spacing: 0.02em;
   white-space: nowrap;
-  color: #3A220F;
+  color: #492C13;
 }
 
 .hero-slide__logo {
@@ -105,9 +105,9 @@
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  border: 1px solid #3E2411;
+  border: 1px solid #492C13;
   background: #fff;
-  color: #3E2411;
+  color: #492C13;
   transition: background-color .15s ease;
 }
 .hero-arrow:hover {
@@ -131,7 +131,7 @@
   background: #C9C3B9;
 }
 .hero-dot[aria-current="true"]::before {
-  background: #3E240F;
+  background: #492C13;
 }
 
 .hero-track {

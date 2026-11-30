@@ -65,7 +65,7 @@ export default function PhotoMaskModal({ src, onCancel, onConfirm }) {
     o.clearRect(0, 0, overlayRef.current.width, overlayRef.current.height)
     o.fillStyle = 'rgba(17,17,17,0.5)'
     o.fillRect(drawRef.current.x, drawRef.current.y, p.x - drawRef.current.x, p.y - drawRef.current.y)
-    o.strokeStyle = '#4A3728'
+    o.strokeStyle = '#492C13'
     o.lineWidth = 2
     o.strokeRect(drawRef.current.x, drawRef.current.y, p.x - drawRef.current.x, p.y - drawRef.current.y)
   }

@@ -467,7 +467,7 @@ export default function SosPostPage() {
             <button
               type="button"
               onClick={goPreview}
-              className="flex h-20 w-full items-center justify-center gap-3 rounded-full border-2 border-black bg-[#F7F4E5] text-xl text-brown transition hover:brightness-[.98]"
+              className="flex h-20 w-full items-center justify-center gap-3 rounded-full border-2 border-black bg-[#F3F0E1] text-xl text-brown transition hover:brightness-[.98]"
             >
               <CircleCheckIcon className="h-10 w-10 shrink-0" />
               填寫完成！查看貼文預覽

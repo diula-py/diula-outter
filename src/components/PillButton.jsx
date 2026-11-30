@@ -24,7 +24,7 @@ const BASE_CLASS =
   'lg:text-base lg:font-medium lg:text-brown ' +
   '[@media(max-width:600px)]:lg:gap-5 [@media(max-width:600px)]:lg:pl-6 ' +
   'border border-brown bg-card text-base font-medium text-brown no-underline ' +
-  'transition hover:bg-[#eee8d7] lg:hover:border-[#3E2411] active:scale-[.985] ' +
+  'transition hover:bg-[#eee8d7] lg:hover:border-[#492C13] active:scale-[.985] ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brown'
 
 function Inner({ icon, label }) {

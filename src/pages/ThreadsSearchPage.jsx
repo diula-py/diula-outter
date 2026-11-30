@@ -133,7 +133,7 @@ export default function ThreadsSearchPage() {
           </div>
 
           {/* 輸入框要矩形（跟手機版同一套規則：輸入框矩形、按鈕膠囊形），不是膠囊 */}
-          <div className="mt-8 flex h-[74px] items-center gap-5 rounded-[10px] border border-[#2F1702] bg-[#F5F5F5] px-6">
+          <div className="mt-8 flex h-[74px] items-center gap-5 rounded-[10px] border border-[#492C13] bg-[#F5F5F5] px-6">
             <MagnifyingGlassIcon className="h-5 w-5 shrink-0 text-brown" />
             <input
               type="text"
