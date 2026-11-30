@@ -139,8 +139,16 @@ export default function ProfilePage() {
       <div className="hidden lg:flex lg:w-full lg:flex-1 lg:flex-col lg:items-center">
         <DesktopTopNav />
 
-        <div className="mx-auto mt-16 flex w-full max-w-[1536px] flex-wrap items-start justify-center gap-16 px-12 box-border">
-          <div className="flex w-[560px] max-w-full flex-col items-start gap-10 rounded-[48px] border border-brown bg-paper p-16 box-border">
+        <div className="mx-auto mt-16 box-content grid w-full max-w-[1094px] grid-cols-2 gap-16 px-6">
+          <div className="flex flex-col items-center justify-center gap-8 rounded-[48px] border border-black bg-paper p-16 box-border">
+            <div className="flex h-[100px] w-[100px] shrink-0 items-center justify-center overflow-hidden rounded-full border border-black bg-white">
+              <img src={avatarSrc} alt="大頭貼" onError={() => setAvatarBroken(true)} className="h-full w-full object-cover" />
+            </div>
+            <div className="text-2xl font-medium text-brown">{displayName}</div>
+            <div className="text-base font-medium text-brown">{displayCode && `User ID：${displayCode}`}</div>
+          </div>
+
+          <div className="flex flex-col items-start gap-10 rounded-[48px] border border-brown bg-paper p-16 box-border">
             {/* icon 跟首頁桌機版兩張卡片同一個規則（卡片標題 icon＝該分類在手機版 TabBar
                 的那個 icon）：個人對應的是 user.png，不是跟下面「我的遺失物」按鈕重複的
                 CubesIcon。 */}
@@ -152,14 +160,6 @@ export default function ProfilePage() {
               <MenuButton icon={<CubesIcon className="h-10 w-10 shrink-0" />} label="我的遺失物" onClick={() => navigate('/my/lost')} />
               <MenuButton icon={<FolderIcon className="h-10 w-10 shrink-0" />} label="我的拾獲物" onClick={() => navigate('/my/found')} />
             </div>
-          </div>
-
-          <div className="flex w-[560px] max-w-full flex-col items-center justify-center gap-8 rounded-[48px] border border-black bg-paper p-16 box-border">
-            <div className="flex h-[100px] w-[100px] shrink-0 items-center justify-center overflow-hidden rounded-full border border-black bg-white">
-              <img src={avatarSrc} alt="大頭貼" onError={() => setAvatarBroken(true)} className="h-full w-full object-cover" />
-            </div>
-            <div className="text-2xl font-medium text-brown">{displayName}</div>
-            <div className="text-base font-medium text-brown">{displayCode && `User ID：${displayCode}`}</div>
           </div>
         </div>
 
