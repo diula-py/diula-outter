@@ -151,7 +151,7 @@ export default function MyItemsPage({ title, kind, detailBase, emptyText }) {
           </div>
 
           <div className="mt-8 flex gap-5">
-            <label className="relative flex h-[74px] w-[150px] shrink-0 items-center justify-center gap-2 rounded-full border border-[#2F1702] bg-card">
+            <label className="relative flex h-[74px] w-[150px] shrink-0 items-center justify-center gap-2 rounded-full border border-black bg-input">
               <CalendarIcon className="pointer-events-none h-5 w-5 text-brown" />
               <span className="pointer-events-none text-base text-brown">選擇日期</span>
               {dateFilter && <span className="pointer-events-none absolute right-5 top-5 h-2 w-2 rounded-full bg-error" />}
@@ -163,7 +163,7 @@ export default function MyItemsPage({ title, kind, detailBase, emptyText }) {
                 className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
               />
             </label>
-            <div className="flex h-[74px] flex-1 items-center gap-3 rounded-full border border-[#2F1702] bg-[#F5F5F5] px-6">
+            <div className="flex h-[74px] flex-1 items-center gap-3 rounded-[10px] border border-black bg-input px-6">
               <MagnifyingGlassIcon className="h-5 w-5 shrink-0 text-brown" />
               <input
                 type="text"
@@ -185,7 +185,7 @@ export default function MyItemsPage({ title, kind, detailBase, emptyText }) {
                 key={it.id}
                 type="button"
                 onClick={() => navigate(`${detailBase}/${it.id}`, { state: { item: it } })}
-                className="box-border flex w-full items-center gap-6 rounded-xl border border-black bg-[#F5F5F5] p-4 text-left text-brown shadow-sm transition hover:brightness-[.98]"
+                className="box-border flex w-full items-center gap-6 rounded-[10px] border border-black bg-card p-4 text-left text-brown transition hover:brightness-[.98]"
               >
                 <Thumb img={it.image} size={128} />
                 <div className="flex min-w-0 flex-1 flex-col gap-1 overflow-hidden">
