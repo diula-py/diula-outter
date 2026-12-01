@@ -10,7 +10,7 @@ export default function DesktopFooter() {
 
   return (
     <>
-      <footer className="mt-16 hidden w-full border-t border-card bg-[#F7F4E5] lg:flex lg:justify-center">
+      <footer className="mt-16 hidden w-full border-t border-card bg-[#F3F0E1] lg:flex lg:justify-center">
         <div className="flex w-full max-w-[1280px] flex-wrap items-center justify-between gap-6 px-8 py-12">
           <img src={asset('/icons/diula-logo-cropped.png')} alt="DiuLa!" className="h-5 opacity-80" />
           <nav className="flex flex-wrap gap-6">

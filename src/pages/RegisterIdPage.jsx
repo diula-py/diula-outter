@@ -278,7 +278,7 @@ export default function RegisterIdPage() {
                 }}
                 aria-pressed={active}
                 className={`flex h-[46px] items-center justify-center rounded-full px-8 text-base text-brown shadow-sm
-                  ${active ? 'border-2 border-[#2F1702] bg-card font-medium' : 'border border-[#2F1702] bg-[#F5F5F5] font-normal'}`}
+                  ${active ? 'border-2 border-[#492C13] bg-card font-medium' : 'border border-[#492C13] bg-[#F5F5F5] font-normal'}`}
               >
                 {t}
               </button>
@@ -402,7 +402,7 @@ export default function RegisterIdPage() {
           type="button"
           onClick={handleSubmit}
           disabled={status === 'submitting'}
-          className="flex h-20 w-full items-center justify-center rounded-full border-2 border-black bg-[#F7F4E5] text-xl text-brown transition hover:brightness-[.98] disabled:opacity-60"
+          className="flex h-20 w-full items-center justify-center rounded-full border-2 border-black bg-[#F3F0E1] text-xl text-brown transition hover:brightness-[.98] disabled:opacity-60"
         >
           {status === 'submitting' ? '送出中…' : '填寫完成，確認標籤'}
         </button>

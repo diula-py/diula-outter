@@ -157,7 +157,7 @@ export default function MaskingModal({ file, docType, onCancel, onConfirm }) {
     octx.clearRect(0, 0, overlayRef.current.width, overlayRef.current.height)
     octx.fillStyle = 'rgba(26,26,26,0.5)'
     octx.fillRect(drawRef.current.x, drawRef.current.y, p.x - drawRef.current.x, p.y - drawRef.current.y)
-    octx.strokeStyle = '#4A3728'
+    octx.strokeStyle = '#492C13'
     octx.lineWidth = 2
     octx.strokeRect(drawRef.current.x, drawRef.current.y, p.x - drawRef.current.x, p.y - drawRef.current.y)
   }

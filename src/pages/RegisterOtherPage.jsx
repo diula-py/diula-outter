@@ -265,7 +265,7 @@ export default function RegisterOtherPage() {
           type="button"
           onClick={handleSubmit}
           disabled={status === 'submitting'}
-          className="flex h-20 w-full items-center justify-center rounded-full border-2 border-black bg-[#F7F4E5] text-xl text-brown transition hover:brightness-[.98] disabled:opacity-60"
+          className="flex h-20 w-full items-center justify-center rounded-full border-2 border-black bg-[#F3F0E1] text-xl text-brown transition hover:brightness-[.98] disabled:opacity-60"
         >
           {status === 'submitting' ? '送出中…' : online ? '填寫完成，AI 辨識產生標籤' : '填寫完成，手動選擇標籤'}
         </button>
