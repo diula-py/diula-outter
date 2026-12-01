@@ -6,6 +6,7 @@ import { Overlay } from '../components/DialogKit'
 import DesktopTopNav from '../components/DesktopTopNav'
 import DesktopFooter from '../components/DesktopFooter'
 import OnceTip from '../components/OnceTip'
+import BackToTopButton from '../components/BackToTopButton'
 import { LoadingInline } from '../components/LoadingScreen'
 import { TIP_NOT_MINE } from '../lib/tours'
 import { asset } from '../lib/asset'
@@ -333,6 +334,8 @@ export default function RecentFoundPage() {
         </div>
       )}
 
+      {/* 回到頂部（同 ResultsPage）：在「都沒有我的物品」膠囊上方 15px，右緣貼齊清單（平板 2 欄 708 寬） */}
+      <BackToTopButton bottomClass="bottom-[calc(95px+env(safe-area-inset-bottom))]" widthClass="w-[calc(100%-44px)] max-w-[350px] md:max-w-[708px]" />
     </div>
 
     {/* 都沒有我的物品：浮現規則同 ResultsPage 的「都沒有我的物品」——捲到第 7 筆
@@ -500,6 +503,11 @@ export default function RecentFoundPage() {
       >
         都沒有我的物品
       </button>
+    </div>
+
+    {/* 回到頂部（桌機版，同 ResultsPage）：膠囊上方 15px、右緣對齊 1280 內容欄，頁尾靠近時一起收起 */}
+    <div className="hidden lg:block">
+      <BackToTopButton bottomClass="bottom-[125px]" widthClass="w-full max-w-[1280px] px-10" forceHide={footerNear} />
     </div>
 
     {/* 小提示：第一次看到「都沒有我的物品！」按鈕（近 2 日快速看一次；換分類不再出現）。
