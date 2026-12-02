@@ -4,12 +4,15 @@
 // 自動推播中滿五天 → 結束自動推播（由 Cloud Function expireAutoPush 每小時檢查並停訂閱）
 // 審核中：送出協尋文後 AI 沒把握，等小後台人工核准（見 lib/sosReview.js）；
 //         核准後前端自己把它改成已發文——Flask 改不到 diula--test 的資料。
+// 已刪文：發過文、之後 Threads 上的協尋文不在了（使用者自己刪，或管理員在小後台下架）。
+//         不會再退回已比對，也沒有重新發文的入口。
 export const LOST_STATUS = {
   SEARCHING: '已比對',
   BROADCASTING: '自動推播中',
   BROADCAST_ENDED: '結束自動推播',
   REVIEWING: '審核中',
   POSTED: '已發文',
+  DELETED: '已刪文',
   FOUND: '已找到',
 }
 
@@ -33,6 +36,6 @@ export function statusColor(status) {
   if (status === LOST_STATUS.FOUND) return '#2E7D32'
   if (status === LOST_STATUS.BROADCASTING) return '#C72F02'
   if (status === LOST_STATUS.POSTED) return '#B8860B'
-  if (status === LOST_STATUS.BROADCAST_ENDED) return '#8C8C8C'
+  if (status === LOST_STATUS.BROADCAST_ENDED || status === LOST_STATUS.DELETED) return '#8C8C8C'
   return '#492C13'
 }
