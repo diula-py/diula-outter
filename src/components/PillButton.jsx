@@ -28,12 +28,13 @@ const BASE_CLASS =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brown'
 
 /**
- * tabletCard：平板版（tab:）改成直式卡片（2026-12 iPad Pro 11" 設計稿「尋找遺失物」Frame 18/26/27）：
- * 142 高、圓角 50、padding 30 20、icon 40 在上、文字 20/500 置中在下、間距 20。寬度由外層三欄 grid 決定（230）。
+ * tabletCard：平板版（tab:）改成直式卡片（2026-12 iPad Pro 11" 設計稿 Frame 18/26/27）：
+ * 圓角 50、padding 30 20、icon 40 在上、文字 20/500 在下、間距 20，內容垂直置中。寬度由外層 grid 決定。
+ * 高度：true＝142（尋找頁三欄 230 寬）；'tall'＝160（拾獲頁兩欄 330 寬，內容 140 高、上下各多 10，使用者定案置中）。
  * gap／px 加 !：手機版的 min-[380px]:gap-10/px-10 在平板寬度也成立，不加會跟 tab: 打架。
  */
 const TABLET_CARD_CLASS =
-  ' tab:h-[142px] tab:flex-col tab:justify-center tab:gap-5! tab:px-5! tab:py-[30px] tab:text-xl'
+  ' tab:flex-col tab:justify-center tab:gap-5! tab:px-5! tab:py-[30px] tab:text-xl'
 
 function Inner({ icon, label, tabletCard }) {
   return (
@@ -47,7 +48,9 @@ function Inner({ icon, label, tabletCard }) {
 }
 
 export default function PillButton({ icon, label, onClick, href, external, dimmed, tour, tabletCard }) {
-  const className = tabletCard ? BASE_CLASS + TABLET_CARD_CLASS : BASE_CLASS
+  const className = tabletCard
+    ? BASE_CLASS + TABLET_CARD_CLASS + (tabletCard === 'tall' ? ' tab:h-[160px]' : ' tab:h-[142px]')
+    : BASE_CLASS
 
   if (href) {
     return (

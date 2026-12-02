@@ -20,6 +20,8 @@ export const FIND_HERO = {
   tablet: {
     bg: 'rgba(244, 244, 244, 0.6)',
     image: { size: 298, left: 30, top: 46 },
+    // 按鈕區：三顆 230×142 卡片橫排（間距 14.5），標題文字到按鈕 34
+    cards: 'three',
     content: (
       <>
         <p className="absolute right-[40px] top-[46px] text-right text-[48px] font-bold leading-[50px]">東西不見了<br />別擔心</p>
@@ -62,6 +64,22 @@ export const FOUND_HERO = {
       <p className="absolute left-[24.5px] top-[129px] text-xs font-normal leading-4">證件個資打碼，保護失主隱私<br />登錄物品後送交鄰近機關單位</p>
     </>
   ),
+  // 平板版（tab:）插圖卡片：2026-12 iPad Pro 11" 設計稿「拾獲」頁 Rectangle 111，外框同尋找頁
+  // （719×390、灰底無框）。插圖用手機版會動的 SVG（使用者定案，不換設計稿的 小人.png），
+  // 照設計稿左右翻轉、308 方框放左邊；文字全部靠右、離卡片右緣 40，沒有 logo。
+  tablet: {
+    bg: 'rgba(244, 244, 244, 0.6)',
+    image: { size: 308, left: 30, top: 42, flip: true },
+    // 按鈕區：兩顆 330×160 卡片橫排（間距 60），標題文字到按鈕 25
+    cards: 'two',
+    content: (
+      <>
+        <p className="absolute right-[40px] top-[46px] text-right text-[48px] font-bold leading-[50px]">拾獲物品<br />輕鬆快速登錄</p>
+        <p className="absolute right-[40px] top-[169px] text-right text-2xl font-normal leading-5">做好事，也將收穫好事！</p>
+        <p className="absolute right-[40px] top-[270px] text-right text-xl font-normal leading-[30px]">證件個資打碼，保護失主隱私<br />登錄物品後送交鄰近機關單位</p>
+      </>
+    ),
+  },
   desktop: {
     title: ['拾獲物品', '輕鬆快速登錄'],
     subtitle: '做好事，也將收穫好事！',

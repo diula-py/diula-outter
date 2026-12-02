@@ -44,9 +44,13 @@ export default function HomeTabPage({ title, items, hero, tour }) {
   const online = useOnline()
   const [offlineNotice, setOfflineNotice] = useState('') // 離線時按到需要網路的功能 → 彈窗顯示功能名稱
 
-  // 平板版改版（2026-12 iPad Pro 11" 設計稿）目前只有「尋找」分頁有設計稿：hero 有帶 tablet
-  // 才套用新版 Banner／插圖卡／三欄卡片按鈕；「拾獲」分頁沒有 tablet，平板維持原本手機放大版。
+  // 平板版改版（2026-12 iPad Pro 11" 設計稿）：hero 有帶 tablet 才套用新版 Banner／插圖卡／卡片按鈕。
+  // 尋找＝三顆 230×142（間距 14.5、標題到按鈕 34）；拾獲＝兩顆 330×160（間距 60、標題到按鈕 25）。
   const tablet = Boolean(hero?.tablet)
+  const twoCards = hero?.tablet?.cards === 'two'
+  const tabletGrid = twoCards
+    ? ' tab:mt-[25px] tab:grid tab:grid-cols-2 tab:gap-[60px]'
+    : ' tab:mt-[34px] tab:grid tab:grid-cols-3 tab:gap-[14.5px]'
 
   const renderItem = (item, tabletCard = false) => {
     const blocked = item.needsOnline && !online
@@ -58,7 +62,7 @@ export default function HomeTabPage({ title, items, hero, tour }) {
         href={item.href}
         dimmed={blocked}
         tour={item.tour}
-        tabletCard={tabletCard}
+        tabletCard={tabletCard && (twoCards ? 'tall' : true)}
         onClick={blocked ? () => setOfflineNotice(item.label) : item.to ? () => navigate(item.to) : undefined}
       />
     )
@@ -114,7 +118,7 @@ export default function HomeTabPage({ title, items, hero, tour }) {
               src={hero.image.src}
               alt=""
               aria-hidden="true"
-              className="absolute aspect-square object-contain"
+              className={`absolute aspect-square object-contain${hero.tablet.image.flip ? ' -scale-x-100' : ''}`}
               style={{ width: hero.tablet.image.size, left: hero.tablet.image.left, top: hero.tablet.image.top }}
             />
             <div className="relative h-full text-brown">{hero.tablet.content}</div>
@@ -124,11 +128,11 @@ export default function HomeTabPage({ title, items, hero, tour }) {
         {/* 內容欄 350 寬（窄螢幕左右各留 20）。橫式矮螢幕把按鈕排成兩欄，不然只有兩顆按鈕
             堆疊起來也要捲動，違背 land: 本來要解決的問題。
             平板（tab:）不排兩欄：膠囊直的一排，寬度跟上面的 hero 卡一樣 500。 */}
-        {/* 平板版（tablet）：設計稿三顆按鈕改成 230×142 卡片橫排三欄（間距 14.5，總寬 719 跟插圖卡同寬）；
-            標題文字離插圖卡 54、離按鈕 34（設計稿 Frame 22 置中位置換算）。 */}
+        {/* 平板版（tablet）：按鈕改成卡片橫排（尋找三欄、拾獲兩欄，總寬跟插圖卡差不多 719／720）；
+            標題文字離插圖卡 54（設計稿 Frame 22 置中位置換算），到按鈕的距離見上面 tabletGrid。 */}
         <section className={`mt-[25px] w-[calc(100%-40px)] max-w-[350px] land:mt-[18px] land:w-full land:max-w-[700px] ${tablet ? 'tab:mt-[54px] tab:w-[719px] tab:max-w-none tab:shrink-0' : 'tab:max-w-[500px]'}`}>
           <SectionTitle onHelp={tour ? () => openTour(tour) : undefined} helpTour={tour ? `${tour}-help` : undefined}>{title}</SectionTitle>
-          <div className={`mt-[15px] flex flex-col gap-5 land:grid land:grid-cols-2 land:items-stretch land:gap-4${tablet ? ' tab:mt-[34px] tab:grid tab:grid-cols-3 tab:gap-[14.5px]' : ''}`}>
+          <div className={`mt-[15px] flex flex-col gap-5 land:grid land:grid-cols-2 land:items-stretch land:gap-4${tablet ? tabletGrid : ''}`}>
             {items.map((item) => renderItem(item, tablet))}
           </div>
         </section>
