@@ -25,6 +25,7 @@ export default function AppLayout() {
 
       <div className="pointer-events-none sticky bottom-[calc(20px+env(safe-area-inset-bottom))] mb-[calc(20px+env(safe-area-inset-bottom))] mt-5 flex justify-center
                       land:bottom-[calc(10px+env(safe-area-inset-bottom))] land:mb-[calc(10px+env(safe-area-inset-bottom))] land:mt-2
+                      tab:bottom-[calc(40px+env(safe-area-inset-bottom))] tab:mb-[calc(40px+env(safe-area-inset-bottom))]
                       lg:hidden">
         <div className="pointer-events-auto">
           <TabBar />

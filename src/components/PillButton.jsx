@@ -27,17 +27,27 @@ const BASE_CLASS =
   'transition hover:bg-[#eee8d7] lg:hover:border-[#492C13] active:scale-[.985] ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brown'
 
-function Inner({ icon, label }) {
+/**
+ * tabletCard：平板版（tab:）改成直式卡片（2026-12 iPad Pro 11" 設計稿「尋找遺失物」Frame 18/26/27）：
+ * 142 高、圓角 50、padding 30 20、icon 40 在上、文字 20/500 置中在下、間距 20。寬度由外層三欄 grid 決定（230）。
+ * gap／px 加 !：手機版的 min-[380px]:gap-10/px-10 在平板寬度也成立，不加會跟 tab: 打架。
+ */
+const TABLET_CARD_CLASS =
+  ' tab:h-[142px] tab:flex-col tab:justify-center tab:gap-5! tab:px-5! tab:py-[30px] tab:text-xl'
+
+function Inner({ icon, label, tabletCard }) {
   return (
     <>
       <img src={icon} alt="" aria-hidden="true" className="h-10 w-10 shrink-0 object-contain" />
-      <span>{label}</span>
+      {/* nowrap：「Threads 尋找遺失物」在站上字型 20px 量起來 191 寬，比卡片內容區 190 多 1px 會折行；
+          不折行的話只會往左右 padding 各吃 0.5px，看不出來 */}
+      <span className={tabletCard ? 'tab:whitespace-nowrap tab:text-center' : undefined}>{label}</span>
     </>
   )
 }
 
-export default function PillButton({ icon, label, onClick, href, external, dimmed, tour }) {
-  const className = BASE_CLASS
+export default function PillButton({ icon, label, onClick, href, external, dimmed, tour, tabletCard }) {
+  const className = tabletCard ? BASE_CLASS + TABLET_CARD_CLASS : BASE_CLASS
 
   if (href) {
     return (
@@ -47,14 +57,14 @@ export default function PillButton({ icon, label, onClick, href, external, dimme
         className={className}
         {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       >
-        <Inner icon={icon} label={label} />
+        <Inner icon={icon} label={label} tabletCard={tabletCard} />
       </a>
     )
   }
 
   return (
     <button type="button" onClick={onClick} data-tour={tour} aria-disabled={dimmed || undefined} className={dimmed ? `${className} opacity-40` : className}>
-      <Inner icon={icon} label={label} />
+      <Inner icon={icon} label={label} tabletCard={tabletCard} />
     </button>
   )
 }

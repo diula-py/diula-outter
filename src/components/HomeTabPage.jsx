@@ -44,7 +44,11 @@ export default function HomeTabPage({ title, items, hero, tour }) {
   const online = useOnline()
   const [offlineNotice, setOfflineNotice] = useState('') // 離線時按到需要網路的功能 → 彈窗顯示功能名稱
 
-  const renderItem = (item) => {
+  // 平板版改版（2026-12 iPad Pro 11" 設計稿）目前只有「尋找」分頁有設計稿：hero 有帶 tablet
+  // 才套用新版 Banner／插圖卡／三欄卡片按鈕；「拾獲」分頁沒有 tablet，平板維持原本手機放大版。
+  const tablet = Boolean(hero?.tablet)
+
+  const renderItem = (item, tabletCard = false) => {
     const blocked = item.needsOnline && !online
     return (
       <PillButton
@@ -54,6 +58,7 @@ export default function HomeTabPage({ title, items, hero, tour }) {
         href={item.href}
         dimmed={blocked}
         tour={item.tour}
+        tabletCard={tabletCard}
         onClick={blocked ? () => setOfflineNotice(item.label) : item.to ? () => navigate(item.to) : undefined}
       />
     )
@@ -68,8 +73,10 @@ export default function HomeTabPage({ title, items, hero, tour }) {
       <div className="flex w-full flex-col items-center lg:hidden">
         {/* 頂部 banner（設計稿 Group 17）：淺藍、下圓角 20、100px 高；logo 維持 106×35、離底 10（使用者指定不照設計稿縮小）。
             每頁只有一個 section，不像舊版合併首頁要用 land: 2 欄 grid，header 不用另外 full-bleed。 */}
-        <header className="safe-header flex w-full items-end justify-center rounded-b-[20px] bg-blue pb-[10px] [--header-h:100px] land:[--header-h:76px]">
-          <div className="flex h-[35px] w-[106px] items-center justify-center overflow-hidden">
+        {/* 平板版（tablet）：設計稿寬 720、高 117、logo 179×58、離底 17。AppLayout 平板外框只有
+            700 寬，720 的 header 靠父層 items-center 兩邊各凸出 10px 置中。 */}
+        <header className={`safe-header flex w-full items-end justify-center rounded-b-[20px] bg-blue pb-[10px] [--header-h:100px] land:[--header-h:76px]${tablet ? ' tab:w-[720px] tab:shrink-0 tab:pb-[17px] tab:[--header-h:117px]' : ''}`}>
+          <div className={`flex h-[35px] w-[106px] items-center justify-center overflow-hidden${tablet ? ' tab:h-[58px] tab:w-[179px]' : ''}`}>
             <img src={asset('/icons/diula-logo.png')} alt="DiuLa!" className="w-full" />
           </div>
         </header>
@@ -82,7 +89,7 @@ export default function HomeTabPage({ title, items, hero, tour }) {
             純裝飾，橫式矮螢幕直接藏起來，把高度讓給下面真正有功能的按鈕。 */}
         {hero && (
           <div
-            className="relative mt-[18px] h-[190px] w-[calc(100%-40px)] max-w-[350px] overflow-hidden rounded-[10px] border border-brown land:hidden md:max-w-[500px]"
+            className={`relative mt-[18px]${tablet ? ' tab:hidden' : ''}  h-[190px] w-[calc(100%-40px)] max-w-[350px] overflow-hidden rounded-[10px] border border-brown land:hidden md:max-w-[500px]`}
             style={heroBg(hero.bg)}
           >
             <img
@@ -96,13 +103,33 @@ export default function HomeTabPage({ title, items, hero, tour }) {
           </div>
         )}
 
+        {/* 平板版插圖卡片（設計稿 Rectangle 111）：719×390、灰底無框、圓角 10，離 header 50。
+            插圖沿用手機版會動的 SVG，放左邊；文字靠右（見 lib/homeHeroes.jsx 的 tablet）。 */}
+        {tablet && (
+          <div
+            className="relative mt-[50px] hidden h-[390px] w-[719px] shrink-0 overflow-hidden rounded-[10px] tab:block"
+            style={heroBg(hero.tablet.bg)}
+          >
+            <img
+              src={hero.image.src}
+              alt=""
+              aria-hidden="true"
+              className="absolute aspect-square object-contain"
+              style={{ width: hero.tablet.image.size, left: hero.tablet.image.left, top: hero.tablet.image.top }}
+            />
+            <div className="relative h-full text-brown">{hero.tablet.content}</div>
+          </div>
+        )}
+
         {/* 內容欄 350 寬（窄螢幕左右各留 20）。橫式矮螢幕把按鈕排成兩欄，不然只有兩顆按鈕
             堆疊起來也要捲動，違背 land: 本來要解決的問題。
             平板（tab:）不排兩欄：膠囊直的一排，寬度跟上面的 hero 卡一樣 500。 */}
-        <section className="mt-[25px] w-[calc(100%-40px)] max-w-[350px] land:mt-[18px] land:w-full land:max-w-[700px] tab:max-w-[500px]">
+        {/* 平板版（tablet）：設計稿三顆按鈕改成 230×142 卡片橫排三欄（間距 14.5，總寬 719 跟插圖卡同寬）；
+            標題文字離插圖卡 54、離按鈕 34（設計稿 Frame 22 置中位置換算）。 */}
+        <section className={`mt-[25px] w-[calc(100%-40px)] max-w-[350px] land:mt-[18px] land:w-full land:max-w-[700px] ${tablet ? 'tab:mt-[54px] tab:w-[719px] tab:max-w-none tab:shrink-0' : 'tab:max-w-[500px]'}`}>
           <SectionTitle onHelp={tour ? () => openTour(tour) : undefined} helpTour={tour ? `${tour}-help` : undefined}>{title}</SectionTitle>
-          <div className="mt-[15px] flex flex-col gap-5 land:grid land:grid-cols-2 land:items-stretch land:gap-4">
-            {items.map(renderItem)}
+          <div className={`mt-[15px] flex flex-col gap-5 land:grid land:grid-cols-2 land:items-stretch land:gap-4${tablet ? ' tab:mt-[34px] tab:grid tab:grid-cols-3 tab:gap-[14.5px]' : ''}`}>
+            {items.map((item) => renderItem(item, tablet))}
           </div>
         </section>
       </div>

@@ -25,6 +25,9 @@ function tabIndexOf(pathname) {
  * 2026-11 PM 範例：白底改成一顆獨立的膠囊，切分頁時用彈簧動畫滑過去；
  * 長按膠囊 0.28 秒可以拿起來拖到別的分頁（經過的圖示放大、手機輕震）。
  * 動畫邏輯在 lib/slidingTabbar.js。
+ *
+ * 平板版（tab:，2026-12 iPad Pro 11" 設計稿 Frame 6）：500×96、白色膠囊 145×74、icon 56；
+ * 左右內距 2.5，三格平分後 icon 中心落在 85／250／415，對齊設計稿 85／249／415。
  */
 export default function TabBar() {
   const navRef = useRef(null)
@@ -57,12 +60,12 @@ export default function TabBar() {
     <nav
       ref={navRef}
       aria-label="主導覽"
-      className="relative flex h-[65px] w-[calc(100vw-40px)] max-w-[340px] touch-none select-none justify-between rounded-[50px] bg-blue px-4 pt-[10px] [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] data-[dragging]:cursor-grabbing land:h-[52px] land:pt-[6px]"
+      className="relative flex h-[65px] w-[calc(100vw-40px)] max-w-[340px] touch-none select-none justify-between rounded-[50px] bg-blue px-4 pt-[10px] [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] data-[dragging]:cursor-grabbing land:h-[52px] land:pt-[6px] tab:h-[96px] tab:max-w-[500px] tab:px-[2.5px]"
     >
       <span
         ref={pillRef}
         aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-[10px] h-[46px] w-[min(90px,calc((100%-32px)/3))] rounded-[40px] bg-paper shadow-[0_0_0_rgba(73,44,19,0)] transition-shadow duration-[250ms] will-change-transform data-[lifted]:shadow-[0_8px_20px_rgba(73,44,19,.16),0_2px_6px_rgba(73,44,19,.10)] land:top-[6px] land:h-10"
+        className="pointer-events-none absolute left-0 top-[10px] h-[46px] w-[min(90px,calc((100%-32px)/3))] rounded-[40px] bg-paper shadow-[0_0_0_rgba(73,44,19,0)] transition-shadow duration-[250ms] will-change-transform data-[lifted]:shadow-[0_8px_20px_rgba(73,44,19,.16),0_2px_6px_rgba(73,44,19,.10)] land:top-[6px] land:h-10 tab:h-[74px] tab:w-[145px]"
       />
       {TABS.map((tab, i) => (
         <NavLink
@@ -72,14 +75,14 @@ export default function TabBar() {
           end={tab.end}
           aria-label={tab.label}
           draggable={false}
-          className="group relative flex h-[46px] flex-1 items-center justify-center [-webkit-tap-highlight-color:transparent] [[data-dragging]_&]:cursor-grabbing land:h-10"
+          className="group relative flex h-[46px] flex-1 items-center justify-center [-webkit-tap-highlight-color:transparent] [[data-dragging]_&]:cursor-grabbing land:h-10 tab:h-[74px]"
         >
           <img
             src={tab.icon}
             alt=""
             aria-hidden="true"
             draggable={false}
-            className="h-[35px] w-[35px] object-contain transition-transform duration-[280ms] ease-[cubic-bezier(.34,1.56,.64,1)] group-data-[hover]:scale-[1.14] land:h-7 land:w-7"
+            className="h-[35px] w-[35px] object-contain transition-transform duration-[280ms] ease-[cubic-bezier(.34,1.56,.64,1)] group-data-[hover]:scale-[1.14] land:h-7 land:w-7 tab:h-14 tab:w-14"
           />
         </NavLink>
       ))}
