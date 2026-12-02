@@ -101,11 +101,24 @@ export default function ResultsPage() {
   // 畫面裡（哪怕還離很遠）就收起，不然清單很短、頁尾提早出現時膠囊會莫名消失。
   const desktopFooterRef = useRef(null)
   const [footerNear, setFooterNear] = useState(false)
+  // 2026-12：清單很短、整頁不用捲時（min-h-screen 讓頁尾一定貼在視窗底），頁尾一直都在
+  // 膠囊那塊，照下面的規則膠囊會永遠藏著。這種情況改成不藏，把膠囊往上抬到頁尾上方 20px。
+  const [footerLift, setFooterLift] = useState(0)
   useEffect(() => {
     function check() {
       const el = desktopFooterRef.current
-      if (!el) { setFooterNear(false); return }
+      if (!el || el.offsetParent === null) { setFooterNear(false); setFooterLift(0); return }
       const rect = el.getBoundingClientRect()
+      const scrollable = document.documentElement.scrollHeight > window.innerHeight + 1
+      if (!scrollable) {
+        setFooterNear(false)
+        // 膠囊原本離視窗底 40px（bottom-10）；頁尾頂端離視窗底多少，就再往上抬多少－20 的餘裕
+        // 量 <footer> 本體（米色那塊），不是外層包裝：DesktopFooter 自帶上邊距，量外層會抬太高
+        const top = (el.firstElementChild || el).getBoundingClientRect().top
+        setFooterLift(Math.max(0, window.innerHeight - top - 20))
+        return
+      }
+      setFooterLift(0)
       // 單看「下緣有沒有超過 innerHeight-130」不夠──頁尾還遠在螢幕下方沒捲到時，
       // 它的 bottom 座標也是一個遠大於 innerHeight 的數字，一樣會被誤判成「靠近了」。
       // 要兩個條件都成立：頁尾已經開始進到畫面裡，而且下緣深到膠囊自己站的那塊。
@@ -118,7 +131,9 @@ export default function ResultsPage() {
       window.removeEventListener('scroll', check)
       window.removeEventListener('resize', check)
     }
-  }, [])
+    // 換分頁時清單長短會變、頁尾位置跟著變，但不一定有 scroll 事件 → 要重新量，
+    // 不然從長清單切回短清單時 footerNear 會停在舊值，膠囊直接疊在頁尾上。
+  }, [source, list.length])
 
   const emptyBox =
     // 平板／手機橫放的清單是 2 欄 grid：0 筆時這塊要跨兩欄、置中，不然會縮在左欄
@@ -388,7 +403,7 @@ export default function ResultsPage() {
           捲到第 7 筆才浮現、不到 7 筆一進來就顯示），不再是常駐貼右上角的圓鈕。
           樣式放大成貼齊桌機版內容寬度的膠囊，貼在視窗底部置中。footerNear 一為 true
           （頁尾真的捲進畫面）就跟著收起，不會蓋到頁尾。 */}
-      <div className="pointer-events-none fixed bottom-10 left-1/2 z-[90] flex w-full max-w-[1280px] -translate-x-1/2 justify-center px-10 box-border">
+      <div style={{ bottom: 40 + footerLift }} className="pointer-events-none fixed left-1/2 z-[90] flex w-full max-w-[1280px] -translate-x-1/2 justify-center px-10 box-border">
         <button
           type="button"
           onClick={() => setSosOpen(true)}
