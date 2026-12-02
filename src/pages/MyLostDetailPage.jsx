@@ -98,9 +98,11 @@ export default function MyLostDetailPage() {
   // 狀態原本是「已發文」的話改成「已刪文」——貼文已經不在了，不能還顯示已發文。
   // 2026-11 修：以前不管後端回應成功或失敗都照樣清掉本機連結，變成「連結消失了但
   // Threads 上貼文其實還在」。現在先確認 res.ok，失敗就丟錯、連結留著。
-  async function deleteThreadOnServer(headers) {
-    if (threadPostId) {
-      await postFlask('/threads/delete', { post_id: threadPostId, lost_id: passed?.id || '' }, headers, '刪除 Threads 協尋文失敗')
+  // postId 用參數帶入（不直接讀 threadPostId state）：呼叫端可能剛用 resolveThreadPostId()
+  // 問到最新的值，但 setThreadPostId() 要等下一次 render 才會反映在這個函式的 closure 裡。
+  async function deleteThreadOnServer(headers, postId = threadPostId) {
+    if (postId) {
+      await postFlask('/threads/delete', { post_id: postId, lost_id: passed?.id || '' }, headers, '刪除 Threads 協尋文失敗')
     }
     const patch = { thread_post_url: '', thread_post_id: '' }
     if (status === LOST_STATUS.POSTED) patch.status = LOST_STATUS.DELETED
@@ -108,6 +110,23 @@ export default function MyLostDetailPage() {
     if (patch.status) setStatus(patch.status)
     setThreadUrl('')
     setThreadPostId('')
+  }
+
+  // 「我找到了」「刪除此筆資料」按下的那一刻才是真正要問後端的時機：
+  // 審核中的協尋文有可能在使用者打開這頁之前、或是進頁面後同步還沒跑完時就已經被核准發文，
+  // 這時本機 threadPostId 還是空的——照樣往下刪本機紀錄，就會漏刪 Threads 上真的發出去的那篇貼文
+  // （踩過：核准到使用者按刪除只隔幾十秒，同步的 useEffect 根本來不及跑完）。
+  // 所以「審核中」狀態一律在動作前重問一次，不只信 state。
+  async function resolveThreadPostId() {
+    if (threadPostId) return threadPostId
+    if (status !== LOST_STATUS.REVIEWING) return threadPostId
+    const patch = await syncSosReview({ ...passed, status, sos_review_id: passed?.sos_review_id })
+    if (!patch) return threadPostId
+    setStatus(patch.status)
+    if (patch.thread_post_url !== undefined) setThreadUrl(patch.thread_post_url)
+    if (patch.thread_post_id !== undefined) setThreadPostId(patch.thread_post_id)
+    if (patch.sos_review_reason !== undefined) setReviewReason(patch.sos_review_reason)
+    return patch.thread_post_id || threadPostId
   }
 
   function alertFailure(e, fallback) {
@@ -146,7 +165,8 @@ export default function MyLostDetailPage() {
     try {
       const headers = await jsonAuthHeaders()
       if (broadcasting) await stopSubscription(headers)
-      if (threadPostId) await deleteThreadOnServer(headers)
+      const postId = await resolveThreadPostId()
+      if (postId) await deleteThreadOnServer(headers, postId)
     } catch (e) {
       alertFailure(e, '更新狀態失敗')
       setBusy(false)
@@ -167,7 +187,8 @@ export default function MyLostDetailPage() {
     try {
       const headers = await jsonAuthHeaders()
       if (broadcasting) await stopSubscription(headers)
-      if (threadPostId) await deleteThreadOnServer(headers)
+      const postId = await resolveThreadPostId()
+      if (postId) await deleteThreadOnServer(headers, postId)
     } catch (e) {
       alertFailure(e, '刪除失敗')
       setBusy(false)
