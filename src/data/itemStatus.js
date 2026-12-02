@@ -36,6 +36,7 @@ export function statusColor(status) {
   if (status === LOST_STATUS.FOUND) return '#2E7D32'
   if (status === LOST_STATUS.BROADCASTING) return '#C72F02'
   if (status === LOST_STATUS.POSTED) return '#B8860B'
-  if (status === LOST_STATUS.BROADCAST_ENDED || status === LOST_STATUS.DELETED) return '#8C8C8C'
+  if (status === LOST_STATUS.BROADCAST_ENDED) return '#8C8C8C'
+  if (status === LOST_STATUS.DELETED) return '#7B4FA0'
   return '#492C13'
 }
