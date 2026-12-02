@@ -46,15 +46,16 @@ export default function MyLostDetailPage() {
   // 只有「自動推播中」才需要停訂閱；已結束的訂閱 expireAutoPush 已經停過，不再打一次
   const broadcasting = status === LOST_STATUS.BROADCASTING && !!passed?.sub_id
 
-  // 還在審核中的協尋文：問後端審過了沒，審完就把狀態補上（見 lib/sosReview.js，
-  // 那邊有解釋為什麼這件事得由前端做）。查不到就什麼都不變。
+  // 審核中的協尋文：問後端審過了沒；已發文的：問貼文是不是被管理員下架了。
+  // 有變化就把狀態補上（見 lib/sosReview.js，那邊有解釋為什麼這件事得由前端做）。查不到就什麼都不變。
   const [reviewReason, setReviewReason] = useState(passed?.sos_review_reason || '')
   useEffect(() => {
     let alive = true
     syncSosReview(passed).then((patch) => {
       if (!alive || !patch) return
       setStatus(patch.status)
-      if (patch.thread_post_url) setThreadUrl(patch.thread_post_url)
+      if (patch.thread_post_url !== undefined) setThreadUrl(patch.thread_post_url)
+      if (patch.thread_post_id !== undefined) setThreadPostId(patch.thread_post_id)
       if (patch.sos_review_reason !== undefined) setReviewReason(patch.sos_review_reason)
     })
     return () => { alive = false }
@@ -94,7 +95,7 @@ export default function MyLostDetailPage() {
   }
 
   // 刪除 Threads 協尋文：呼官方 API 刪文 → 確認真的刪成功 → 清掉本機貼文欄位、連結列消失。
-  // 狀態原本是「已發文」的話退回「已比對」——貼文已經不在了，不能還顯示已發文。
+  // 狀態原本是「已發文」的話改成「已刪文」——貼文已經不在了，不能還顯示已發文。
   // 2026-11 修：以前不管後端回應成功或失敗都照樣清掉本機連結，變成「連結消失了但
   // Threads 上貼文其實還在」。現在先確認 res.ok，失敗就丟錯、連結留著。
   async function deleteThreadOnServer(headers) {
@@ -102,7 +103,7 @@ export default function MyLostDetailPage() {
       await postFlask('/threads/delete', { post_id: threadPostId, lost_id: passed?.id || '' }, headers, '刪除 Threads 協尋文失敗')
     }
     const patch = { thread_post_url: '', thread_post_id: '' }
-    if (status === LOST_STATUS.POSTED) patch.status = LOST_STATUS.SEARCHING
+    if (status === LOST_STATUS.POSTED) patch.status = LOST_STATUS.DELETED
     if (passed?.id) await updateMyItem(passed.kind || 'lost', passed.id, patch)
     if (patch.status) setStatus(patch.status)
     setThreadUrl('')
