@@ -27,17 +27,30 @@ const BASE_CLASS =
   'transition hover:bg-[#eee8d7] lg:hover:border-[#492C13] active:scale-[.985] ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brown'
 
-function Inner({ icon, label }) {
+/**
+ * tabletCard：平板版（tab:）改成直式卡片（2026-12 iPad Pro 11" 設計稿 Frame 18/26/27）：
+ * 圓角 50、padding 30 20、icon 40 在上、文字 20/500 在下、間距 20，內容垂直置中。寬度由外層 grid 決定。
+ * 高度：true＝142（尋找頁三欄 230 寬）；'tall'＝160（拾獲頁兩欄 330 寬，內容 140 高、上下各多 10，使用者定案置中）。
+ * gap／px 加 !：手機版的 min-[380px]:gap-10/px-10 在平板寬度也成立，不加會跟 tab: 打架。
+ */
+const TABLET_CARD_CLASS =
+  ' tab:flex-col tab:justify-center tab:gap-5! tab:px-5! tab:py-[30px] tab:text-xl'
+
+function Inner({ icon, label, tabletCard }) {
   return (
     <>
       <img src={icon} alt="" aria-hidden="true" className="h-10 w-10 shrink-0 object-contain" />
-      <span>{label}</span>
+      {/* nowrap：「Threads 尋找遺失物」在站上字型 20px 量起來 191 寬，比卡片內容區 190 多 1px 會折行；
+          不折行的話只會往左右 padding 各吃 0.5px，看不出來 */}
+      <span className={tabletCard ? 'tab:whitespace-nowrap tab:text-center' : undefined}>{label}</span>
     </>
   )
 }
 
-export default function PillButton({ icon, label, onClick, href, external, dimmed, tour }) {
-  const className = BASE_CLASS
+export default function PillButton({ icon, label, onClick, href, external, dimmed, tour, tabletCard }) {
+  const className = tabletCard
+    ? BASE_CLASS + TABLET_CARD_CLASS + (tabletCard === 'tall' ? ' tab:h-[160px]' : ' tab:h-[142px]')
+    : BASE_CLASS
 
   if (href) {
     return (
@@ -47,14 +60,14 @@ export default function PillButton({ icon, label, onClick, href, external, dimme
         className={className}
         {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       >
-        <Inner icon={icon} label={label} />
+        <Inner icon={icon} label={label} tabletCard={tabletCard} />
       </a>
     )
   }
 
   return (
     <button type="button" onClick={onClick} data-tour={tour} aria-disabled={dimmed || undefined} className={dimmed ? `${className} opacity-40` : className}>
-      <Inner icon={icon} label={label} />
+      <Inner icon={icon} label={label} tabletCard={tabletCard} />
     </button>
   )
 }

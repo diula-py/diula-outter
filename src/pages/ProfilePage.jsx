@@ -10,18 +10,23 @@ import { useAuth } from '../context/AuthContext'
 import FloatingStickers from '../components/FloatingStickers'
 import ContactDialog from '../components/ContactDialog'
 
+/**
+ * 平板版（tab:，2026-12 iPad Pro 11" 設計稿個人頁 Frame 18/27）：改成 330×160 直式卡片，
+ * icon 40 在上、文字 20/500 在下、間距 20，內容垂直置中（同拾獲頁）。外框維持手機版的黑色（使用者定案）。
+ * 寬度由外層兩欄 grid 決定。
+ */
 function MenuButton({ icon, label, onClick }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      className="flex h-[90px] w-full max-w-[350px] items-center justify-center gap-10 rounded-[50px] border border-black bg-card px-10 py-[30px] land:h-[72px] land:py-3 tab:max-w-[500px]
+      className="flex h-[90px] w-full max-w-[350px] items-center justify-center gap-10 rounded-[50px] border border-black bg-card px-10 py-[30px] land:h-[72px] land:py-3 tab:h-[160px] tab:max-w-none tab:flex-col tab:gap-5 tab:px-5 tab:text-xl
                  lg:h-[93px] lg:max-w-none lg:justify-start lg:gap-[41px] lg:rounded-full lg:pl-[41px] lg:pr-6 lg:py-0
                  text-base font-medium text-brown transition hover:bg-[#eee8d7] active:scale-[.99]
                  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brown"
     >
       {icon}
-      <span className="w-20 text-center lg:w-auto lg:text-left">{label}</span>
+      <span className="w-20 text-center tab:w-auto lg:w-auto lg:text-left">{label}</span>
     </button>
   )
 }
@@ -56,20 +61,24 @@ export default function ProfilePage() {
                       lg:hidden">
         {/* 藍色 header 100px + logo 106×35，跟尋找／拾獲分頁同一套（設計稿 Group 17），切換分頁不跳動 */}
         <header className="safe-header flex w-full items-end justify-center rounded-b-[20px] bg-blue pb-[10px] [--header-h:100px]
-                           land:col-span-full land:mx-[calc(50%-50vw)] land:w-screen land:[--header-h:76px]">
-          <div className="flex h-[35px] w-[106px] items-center justify-center overflow-hidden">
+                           land:col-span-full land:mx-[calc(50%-50vw)] land:w-screen land:[--header-h:76px]
+                           tab:w-[720px] tab:shrink-0 tab:pb-[17px] tab:[--header-h:117px]">
+          <div className="flex h-[35px] w-[106px] items-center justify-center overflow-hidden tab:h-[58px] tab:w-[179px]">
             <img src={asset('/icons/diula-logo.png')} alt="DiuLa!" className="w-full" />
           </div>
         </header>
 
-        {/* 使用者卡：350×190、置中、header 下 18；1px 咖啡框；頭像 70、間距 20、名稱 16/500、編號 12/500 行高 13（設計稿 Frame 74） */}
+        {/* 使用者卡：350×190、置中、header 下 18；1px 咖啡框；頭像 70、間距 20、名稱 16/500、編號 12/500 行高 13（設計稿 Frame 74）
+            平板版（tab:，2026-12 iPad Pro 11" 設計稿 Rectangle 111）：719×390、底色 #F9F7F0、圓角 10、header 下 50；
+            頭像 130、名稱 32/500、ID 20/500 行高 22；頭像→名稱 37、名稱→ID 36，整組垂直置中。 */}
         <div className="mt-[18px] flex h-[190px] w-[calc(100%-43px)] max-w-[350px] flex-col items-center justify-center gap-5 rounded-[20px] border border-brown bg-[#F3F0E1] px-5 py-[30px]
-                        land:col-start-1 land:mt-[18px] land:h-auto land:w-full land:max-w-none land:gap-3 land:py-5 land:self-auto tab:max-w-[500px]">
-          <div className="flex h-[70px] w-[70px] shrink-0 items-center justify-center overflow-hidden rounded-full border border-black bg-white">
+                        land:col-start-1 land:mt-[18px] land:h-auto land:w-full land:max-w-none land:gap-3 land:py-5 land:self-auto
+                        tab:mt-[50px] tab:h-[390px] tab:w-[719px] tab:max-w-none tab:shrink-0 tab:gap-0 tab:rounded-[10px] tab:bg-[#F9F7F0] tab:py-0">
+          <div className="flex h-[70px] w-[70px] tab:h-[130px] tab:w-[130px] shrink-0 items-center justify-center overflow-hidden rounded-full border border-black bg-white">
             <img src={avatarSrc} alt="大頭貼" onError={() => setAvatarBroken(true)} className="h-full w-full object-cover" />
           </div>
-          <div className="text-base font-medium">{displayName}</div>
-          <div className="whitespace-nowrap text-xs font-medium leading-[13px]">{displayCode && `User ID：${displayCode}`}</div>
+          <div className="text-base font-medium tab:mt-[37px] tab:text-[32px] tab:leading-8">{displayName}</div>
+          <div className="whitespace-nowrap text-xs font-medium leading-[13px] tab:mt-9 tab:text-xl tab:leading-[22px]">{displayCode && `User ID：${displayCode}`}</div>
         </div>
 
         {/* 我的遺失物 / 我的拾獲物：350×90、置中、間距 20、距使用者卡 60（設計稿 Frame 27/28）。
@@ -79,12 +88,16 @@ export default function ProfilePage() {
             那顆按鈕等於點了只會到空白的個人頁——還沒決定要把這段邏輯搬到哪，先別自己接掉。 */}
         {/* 2026-11-20：補上跟電腦版一樣的「我的歷史紀錄」標題，形式同尋找／拾獲分頁的 SectionTitle
             （不放問號鈕）。間距照那兩頁：卡片下 25 放標題、標題下 15 接按鈕（原本卡片到按鈕 60）。 */}
+        {/* 平板版（tab:）：設計稿沒有標題，使用者要求補上；位置比照拾獲頁——標題文字離使用者卡 54、
+            標題到按鈕 25，兩顆 330×160 卡片橫排、間距 60、總寬 720。 */}
         <div className="mt-[25px] flex w-full flex-col items-center px-[21px]
-                        land:col-start-2 land:mt-[18px] land:px-0 land:self-auto">
-          <div className="w-full max-w-[350px] tab:max-w-[500px]">
+                        land:col-start-2 land:mt-[18px] land:px-0 land:self-auto
+                        tab:mt-[54px] tab:px-0">
+          <div className="w-full max-w-[350px] tab:w-[719px] tab:max-w-none">
             <SectionTitle>我的歷史紀錄</SectionTitle>
           </div>
-          <div className="mt-[15px] flex w-full flex-col items-center gap-5 land:gap-[10px]">
+          <div className="mt-[15px] flex w-full flex-col items-center gap-5 land:gap-[10px]
+                          tab:mt-[25px] tab:grid tab:w-[720px] tab:grid-cols-2 tab:gap-[60px]">
           <MenuButton
             icon={<CubesIcon className="h-10 w-10 shrink-0" />}
             label="我的遺失物"
@@ -99,12 +112,15 @@ export default function ProfilePage() {
         </div>
 
         {/* 登出：110×40；底部連結：10/400 底線、每個寬 80（中心相距 80）。
-            2026-11 照設計稿（Frame 29）上方間距改回各 30。 */}
+            2026-11 照設計稿（Frame 29）上方間距改回各 30。
+            平板版（tab:）：登出 150×54、字 20（設計稿 Frame 75）。設計稿離卡片 100，但平板版多了
+            「我的歷史紀錄」標題（多約 49px），縮成 50，讓底部連結維持在設計稿的位置、不撞導覽列。 */}
         <button
           type="button"
           onClick={() => setConfirmLogout(true)}
           className="mt-[30px] ml-px h-10 w-[110px] rounded-[50px] border border-black bg-input text-base font-medium text-brown
                      land:col-start-2 land:mt-1 land:justify-self-center
+                     tab:mt-[50px] tab:h-[54px] tab:w-[150px] tab:text-xl
                      transition hover:bg-[#ececec] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brown"
         >
           登出
@@ -119,8 +135,11 @@ export default function ProfilePage() {
             橫放的上下 padding 8 → 4px，整排落在 TabBar 上方。直式不受影響。
             2026-11-30：加「聯絡我們」（放 FAQ 後面）變 5 個。原本每個固定寬、文字置中，字長短不同
             會讓字與字之間的空白不平均；改成不固定寬、每個左右各 9px，相鄰文字一律相距 18px，
-            整排約 335px，375 寬的手機放得下。 */}
-        <div className="mt-auto flex pt-[22px] text-[12px] font-normal leading-4 text-brown [&>*]:px-[9px] [&>*]:py-2 [&>*]:text-center land:col-start-1 land:row-start-3 land:mt-1 land:pt-0 land:self-start land:justify-self-center land:[&>*]:py-1">
+            整排約 335px，375 寬的手機放得下。
+            平板版（tab:）：字 16px（設計稿），5 個連結照手機版相距 18 的排法；不用 mt-auto 貼底，
+            固定離登出鈕 75（＋連結上 padding 8＝設計稿文字離登出鈕 82）。 */}
+        <div className="mt-auto flex pt-[22px] text-[12px] font-normal leading-4 text-brown [&>*]:px-[9px] [&>*]:py-2 [&>*]:text-center land:col-start-1 land:row-start-3 land:mt-1 land:pt-0 land:self-start land:justify-self-center land:[&>*]:py-1
+                        tab:mt-[75px] tab:pt-0 tab:text-base">
           <a href="https://about.diula.co" target="_blank" rel="noopener noreferrer" className="underline">
             關於DiuLa!
           </a>
