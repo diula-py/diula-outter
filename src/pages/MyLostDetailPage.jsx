@@ -218,7 +218,7 @@ export default function MyLostDetailPage() {
         <div className="mt-5 box-border w-[calc(100%-40px)] max-w-[340px] shrink-0 rounded-[10px] bg-card p-[15px] text-xs font-medium leading-normal text-brown land:col-start-2 land:mt-0 land:w-full land:max-w-none">
           {status === LOST_STATUS.REVIEWING
             ? '協尋文審核中，通過後會由 DiuLa! 官方帳號發佈並通知你。'
-            : `協尋文沒有通過審核${reviewReason ? `：${reviewReason}` : ''}，修改內容後可以再送一次。`}
+            : `協尋文沒有通過審核${reviewReason ? `：${reviewReason}` : ''}。`}
         </div>
       )}
 
@@ -328,7 +328,7 @@ export default function MyLostDetailPage() {
           <div className="box-border w-full rounded-[10px] bg-card p-6 text-base leading-relaxed text-brown">
             {status === LOST_STATUS.REVIEWING
               ? '協尋文審核中，通過後會由 DiuLa! 官方帳號發佈並通知你。'
-              : `協尋文沒有通過審核${reviewReason ? `：${reviewReason}` : ''}，修改內容後可以再送一次。`}
+              : `協尋文沒有通過審核${reviewReason ? `：${reviewReason}` : ''}。`}
           </div>
         )}
 
