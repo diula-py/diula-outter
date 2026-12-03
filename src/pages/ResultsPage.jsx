@@ -163,8 +163,9 @@ export default function ResultsPage() {
       </header>
 
       {/* 來源分頁：4 顆 80×45、間距 10、置中；DiuLa! 那顆用最大 54×24 的 logo 圖。
-          窄螢幕（放不下 350）4 顆平均縮小，文字仍置中 */}
-      <div className="mt-5 flex w-[calc(100%-40px)] max-w-[350px] shrink-0 justify-center gap-[10px] land:mt-3">
+          窄螢幕（放不下 350）4 顆平均縮小，文字仍置中。
+          平板直式與手機橫式：外框跟卡片同寬（最寬 708），4 顆平分、間距 14、高 50、字 18，兩側對齊卡片 */}
+      <div className="mt-5 flex w-[calc(100%-40px)] max-w-[350px] shrink-0 justify-center gap-[10px] land:mt-3 land:max-w-[708px] land:gap-[14px] md:max-w-[708px] md:gap-[14px]">
         {SOURCES.map((s) => {
           const active = source === s.key
           const isDiula = s.key === 'diula'
@@ -176,12 +177,13 @@ export default function ResultsPage() {
               aria-pressed={active}
               aria-label={s.label}
               className={`box-border flex h-[45px] w-20 min-w-0 items-center justify-center rounded-[50px] text-base text-brown
+                land:h-[50px] land:w-auto land:flex-1 land:text-lg md:h-[50px] md:w-auto md:flex-1 md:text-lg
                 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brown
                 ${isDiula ? 'px-[6px] py-1' : 'py-2'}
                 ${active ? 'border-[1.5px] border-black bg-card font-bold' : 'border border-black bg-input font-normal'}`}
             >
               {isDiula ? (
-                <img src={asset('/icons/diula-logo-cropped.png')} alt="" aria-hidden="true" className="h-6 w-full max-w-[54px] object-contain" />
+                <img src={asset('/icons/diula-logo-cropped.png')} alt="" aria-hidden="true" className="h-6 w-full max-w-[54px] object-contain land:h-7 land:max-w-[66px] md:h-7 md:max-w-[66px]" />
               ) : (
                 s.label
               )}
@@ -306,7 +308,7 @@ export default function ResultsPage() {
           </button>
         </div>
 
-        {/* 來源分頁（照設計稿 4 顆膠囊，選中態 bg-card + 2px 框；DiuLa! 那顆用 logo 圖） */}
+        {/* 來源分頁（照設計稿 4 顆膠囊，選中態 bg-card + 1.5px 框、粗體，同手機版；DiuLa! 那顆用 logo 圖） */}
         <div className="mt-8 flex gap-4">
           {SOURCES.map((s) => {
             const active = source === s.key
@@ -319,7 +321,7 @@ export default function ResultsPage() {
                 aria-pressed={active}
                 aria-label={s.label}
                 className={`box-border flex h-14 min-w-[114px] items-center justify-center rounded-full px-10 text-base text-brown
-                  ${active ? 'border border-black bg-card font-medium' : 'border border-black bg-[#F5F5F5] font-normal'}`}
+                  ${active ? 'border-[1.5px] border-black bg-card font-bold' : 'border border-black bg-[#F5F5F5] font-normal'}`}
               >
                 {isDiula ? (
                   <img src={asset('/icons/diula-logo-cropped.png')} alt="" aria-hidden="true" className="h-5 w-auto max-w-[60px] object-contain" />
