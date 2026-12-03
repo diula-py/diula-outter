@@ -9,6 +9,7 @@ import { XmarkIcon } from '../components/icons'
 import DesktopTopNav from '../components/DesktopTopNav'
 import DesktopFooter from '../components/DesktopFooter'
 import { itemTitle } from '../lib/text'
+import { isStrongMatch, queryDistrict } from '../lib/strongMatch'
 import { asset } from '../lib/asset'
 import { useLeaveIfHandled, markLostHandled } from '../lib/handledLost'
 
@@ -67,6 +68,8 @@ export default function ResultsPage() {
     () => results.filter((r) => r.item?.source === source),
     [results, source],
   )
+  // 同一種物品＋同一個行政區／捷運路線 → 卡片底色改米色（見 lib/strongMatch.js）
+  const district = queryDistrict(location.state?.query)
 
   // 手機版／桌機版的清單容器各自一個 ref：同一時間只有一個斷點實際顯示（另一個是
   // display:none），checkOne() 用 offsetParent 判斷哪個才是目前真的顯示的那個，
@@ -230,8 +233,8 @@ export default function ResultsPage() {
               key={it.external_id || r.id}
               type="button"
               onClick={() => navigate(`/search/results/${it.external_id || r.id}`, { state: { item: it } })}
-              className="box-border flex w-full items-center gap-[15px] rounded-[10px] border border-black bg-input p-5 text-left text-brown
-                         focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brown"
+              className={`box-border flex w-full items-center gap-[15px] rounded-[10px] border border-black ${isStrongMatch(r, district) ? 'bg-card' : 'bg-input'} p-5 text-left text-brown
+                         focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brown`}
             >
               <ResultThumb src={it.image_ref} />
               {/* 行高原本 = 字級，truncate 會把字形上下各切掉約 1px；改 leading-normal，
@@ -369,7 +372,7 @@ export default function ResultsPage() {
                 key={it.external_id || r.id}
                 type="button"
                 onClick={() => navigate(`/search/results/${it.external_id || r.id}`, { state: { item: it } })}
-                className="box-border flex items-center gap-6 rounded-[10px] border border-black bg-[#F5F5F5] p-[30px] text-left text-brown transition hover:brightness-[.98]"
+                className={`box-border flex items-center gap-6 rounded-[10px] border border-black ${isStrongMatch(r, district) ? 'bg-card' : 'bg-[#F5F5F5]'} p-[30px] text-left text-brown transition hover:brightness-[.98]`}
               >
                 <ResultThumb src={it.image_ref} size={160} />
                 {/* 同手機版：leading-normal 避免 truncate 切字，gap 從 8 縮成 1，行距維持約 8 */}
