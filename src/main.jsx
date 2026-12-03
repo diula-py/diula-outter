@@ -31,7 +31,8 @@ const liffReady = navigator.onLine
 // LINE 圖文選單要直接開到某一頁，但 LIFF 的 Endpoint URL 不能帶 #，所以改用 https://liff.line.me/{LIFF_ID}?page=profile。
 // LINE 先開 https://diula.co/?liff.state=%3Fpage%3Dprofile，liff.init() 再轉到 https://diula.co/?page=profile。
 // init 失敗或逾時就不會轉，這時改從 liff.state 讀。只認白名單裡的 page。
-const DEEP_LINK_ROUTES = { profile: '/profile' }
+// found：圖文選單右邊「登錄拾獲物」那格（?page=found）。
+const DEEP_LINK_ROUTES = { profile: '/profile', found: '/found' }
 
 function getDeepLinkRoute() {
   const params = new URLSearchParams(window.location.search)
