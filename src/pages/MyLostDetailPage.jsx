@@ -254,7 +254,7 @@ export default function MyLostDetailPage() {
             rel="noreferrer"
             className="flex h-10 min-w-0 max-w-[190px] flex-1 items-center justify-center rounded-[10px] bg-white text-xs font-normal text-black underline"
           >
-            <span className="max-w-[calc(100%-20px)] truncate">{threadUrl}</span>
+            <span className="-my-1 max-w-[calc(100%-20px)] truncate py-1">{threadUrl}</span>
           </a>
           <button
             type="button"
@@ -303,7 +303,7 @@ export default function MyLostDetailPage() {
             <button type="button" onClick={() => navigate(-1)} aria-label="返回" className="flex h-[30px] w-[30px] shrink-0 items-center justify-center">
               <ChevronLeftIcon className="h-[30px] w-[30px] text-brown" />
             </button>
-            <h1 className="m-0 max-w-[460px] truncate text-2xl font-normal text-brown">{item.name}</h1>
+            <h1 className="-my-1 max-w-[460px] truncate py-1 text-2xl font-normal text-brown">{item.name}</h1>
           </div>
           <span className="shrink-0 text-xl" style={{ color: statusColor(status) }}>{status}</span>
         </div>
@@ -363,7 +363,7 @@ export default function MyLostDetailPage() {
               rel="noreferrer"
               className="flex h-full min-w-0 flex-1 items-center justify-center rounded-[10px] bg-white text-sm text-black underline"
             >
-              <span className="max-w-[calc(100%-20px)] truncate">{threadUrl}</span>
+              <span className="-my-1 max-w-[calc(100%-20px)] truncate py-1">{threadUrl}</span>
             </a>
             <button
               type="button"

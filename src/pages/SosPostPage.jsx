@@ -226,7 +226,7 @@ export default function SosPostPage() {
           <div className={`${label} mt-[10px] land:col-start-1`}>遺失地點</div>
           {hasQuery ? (
             <div className={`${pill} relative left-px mt-[14px] rounded-[10px] bg-input land:col-start-1`}>
-              <span className="truncate opacity-70">{place || '--'}</span>
+              <span className="-my-1 truncate py-1 opacity-70">{place || '--'}</span>
             </div>
           ) : (
             <div className="relative left-px mt-[14px] flex gap-[10px] land:col-start-1">

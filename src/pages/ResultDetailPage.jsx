@@ -147,7 +147,7 @@ export default function ResultDetailPage() {
           <button type="button" onClick={() => navigate(-1)} aria-label="返回" className="flex h-[30px] w-[30px] shrink-0 items-center justify-center">
             <ChevronLeftIcon className="h-[30px] w-[30px] text-brown" />
           </button>
-          <h1 className="m-0 max-w-[600px] truncate text-2xl font-bold text-brown">{title}</h1>
+          <h1 className="-my-1 max-w-[600px] truncate py-1 text-2xl font-bold text-brown">{title}</h1>
         </div>
 
         <div className="flex h-[300px] w-full items-center justify-center overflow-hidden rounded-lg border border-black bg-white">

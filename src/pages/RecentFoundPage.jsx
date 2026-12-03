@@ -429,8 +429,8 @@ export default function RecentFoundPage() {
               >
                 <ItemThumb src={it.image_ref} size={160} />
                 <div className="flex min-w-0 flex-1 flex-col gap-2">
-                  <div className="truncate text-xl text-brown">{itemTitle(it) || x.category_name || '拾獲物'}</div>
-                  <div className="truncate text-sm font-normal text-brown/80">
+                  <div className="-my-1 truncate py-1 text-xl text-brown">{itemTitle(it) || x.category_name || '拾獲物'}</div>
+                  <div className="-my-1 truncate py-1 text-sm font-normal text-brown/80">
                     {[SOURCE_LABEL[it.source], fmtDate(it.found_date)].filter(Boolean).join(' ')}
                   </div>
                 </div>
