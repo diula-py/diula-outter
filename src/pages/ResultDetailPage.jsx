@@ -49,7 +49,8 @@ export default function ResultDetailPage() {
           >
             <ChevronLeftIcon className="h-[30px] w-[30px] text-brown" />
           </button>
-          <h1 className="max-w-[240px] truncate text-xl font-bold text-brown">{title}</h1>
+          {/* 字型行高被設成跟字級一樣（20px），粗體字形上下會超出；truncate 會把超出的部分切掉，所以行高拉到 1.5 */}
+          <h1 className="max-w-[240px] truncate text-xl font-bold leading-normal text-brown">{title}</h1>
         </div>
       </header>
 
