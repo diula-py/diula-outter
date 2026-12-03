@@ -197,7 +197,7 @@ export default function SubscribePage() {
           <p><span className="text-brown/60">類別：</span>{resolved.category_name || '（未知）'}</p>
           <p><span className="text-brown/60">遺失日：</span>{(q.date || '').replaceAll('-', '/') || '—'}</p>
           <p><span className="text-brown/60">地點：</span>{q.place || '—'}</p>
-          <p className="truncate"><span className="text-brown/60">標籤：</span>{(q.tags || []).join('、') || '—'}</p>
+          <p className="-my-1 truncate py-1"><span className="text-brown/60">標籤：</span>{(q.tags || []).join('、') || '—'}</p>
         </div>
 
         {/* 通知方式：依登入方式自動決定，不給手動選 */}
@@ -254,7 +254,7 @@ export default function SubscribePage() {
             <p className="m-0"><span className="text-brown/60">類別：</span>{resolved.category_name || '（未知）'}</p>
             <p className="m-0"><span className="text-brown/60">遺失日：</span>{(q.date || '').replaceAll('-', '/') || '—'}</p>
             <p className="m-0"><span className="text-brown/60">地點：</span>{q.place || '—'}</p>
-            <p className="m-0 truncate"><span className="text-brown/60">標籤：</span>{(q.tags || []).join('、') || '—'}</p>
+            <p className="-my-1 truncate py-1"><span className="text-brown/60">標籤：</span>{(q.tags || []).join('、') || '—'}</p>
           </div>
 
           <div className="flex flex-1 flex-col">

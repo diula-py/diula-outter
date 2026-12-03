@@ -60,7 +60,7 @@ export default function MyFoundDetailPage() {
           一排只有它，16px 放得下完整編號 */}
       <div className="mt-5 flex h-[30px] w-[calc(100%-40px)] max-w-[340px] shrink-0 land:col-start-1 land:mt-0 land:w-full land:max-w-none">
         <span className="flex h-[30px] min-w-0 items-center overflow-hidden whitespace-nowrap rounded-[10px] bg-blue px-[15px] text-base font-normal leading-4">
-          <span className="min-w-0 truncate">{item.code}</span>
+          <span className="-my-1 min-w-0 truncate py-1">{item.code}</span>
         </span>
       </div>
 
@@ -94,7 +94,7 @@ export default function MyFoundDetailPage() {
           <button type="button" onClick={() => navigate(-1)} aria-label="返回" className="flex h-[30px] w-[30px] shrink-0 items-center justify-center">
             <ChevronLeftIcon className="h-[30px] w-[30px] text-brown" />
           </button>
-          <h1 className="m-0 max-w-[460px] truncate text-2xl font-normal text-brown">{item.name}</h1>
+          <h1 className="-my-1 max-w-[460px] truncate py-1 text-2xl font-normal text-brown">{item.name}</h1>
         </div>
 
         <div className="flex h-[300px] w-full items-center justify-center overflow-hidden rounded-lg border border-black bg-white">

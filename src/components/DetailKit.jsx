@@ -78,7 +78,7 @@ export function InfoRow({ icon, text, iconTop, textTop, pillTop, pillLeft = 82.5
         className="absolute box-border flex h-10 w-[calc(100%-106px)] items-center overflow-hidden rounded-[10px] bg-white px-[15px] py-[10px] text-xs font-normal"
         style={{ top: pillTop, left: pillLeft }}
       >
-        <span className="w-full truncate">{children}</span>
+        <span className="-my-1 w-full truncate py-1">{children}</span>
       </div>
     </>
   )
