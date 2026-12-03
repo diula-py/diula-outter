@@ -297,7 +297,7 @@ export default function ResultsPage() {
       <div className="flex w-full flex-1 flex-col items-center">
       <div className="mx-auto w-full max-w-[1280px] px-10 pb-10 pt-10 box-border">
         <div className="flex items-center justify-between">
-          <h1 className="m-0 text-2xl font-normal text-brown">比對結果</h1>
+          <h1 className="m-0 text-2xl font-bold text-brown">比對結果</h1>
           <button
             type="button"
             onClick={() => setHomeConfirm(true)}
@@ -308,7 +308,7 @@ export default function ResultsPage() {
           </button>
         </div>
 
-        {/* 來源分頁（照設計稿 4 顆膠囊，選中態 bg-card + 1.5px 框、粗體，同手機版；DiuLa! 那顆用 logo 圖） */}
+        {/* 來源分頁：4 顆固定 160×56、字 18，選中態 bg-card + 1.5px 框、粗體，同手機版；DiuLa! 那顆用高 24 的 logo 圖 */}
         <div className="mt-8 flex gap-4">
           {SOURCES.map((s) => {
             const active = source === s.key
@@ -320,11 +320,11 @@ export default function ResultsPage() {
                 onClick={() => selectSource(s.key)}
                 aria-pressed={active}
                 aria-label={s.label}
-                className={`box-border flex h-14 min-w-[114px] items-center justify-center rounded-full px-10 text-base text-brown
+                className={`box-border flex h-14 w-40 shrink-0 items-center justify-center rounded-full text-lg text-brown
                   ${active ? 'border-[1.5px] border-black bg-card font-bold' : 'border border-black bg-[#F5F5F5] font-normal'}`}
               >
                 {isDiula ? (
-                  <img src={asset('/icons/diula-logo-cropped.png')} alt="" aria-hidden="true" className="h-5 w-auto max-w-[60px] object-contain" />
+                  <img src={asset('/icons/diula-logo-cropped.png')} alt="" aria-hidden="true" className="h-6 w-auto max-w-[72px] object-contain" />
                 ) : (
                   s.label
                 )}
@@ -372,7 +372,7 @@ export default function ResultsPage() {
                 <ResultThumb src={it.image_ref} size={160} />
                 <div className="flex min-w-0 flex-1 flex-col gap-2">
                   {lines.map((l, i) => (
-                    <div key={i} className={i === 0 ? 'truncate text-xl text-brown' : 'truncate text-sm font-normal text-brown/70'}>
+                    <div key={i} className={i === 0 ? 'truncate text-xl font-bold text-brown' : 'truncate text-sm font-normal text-brown/70'}>
                       {l}
                     </div>
                   ))}
