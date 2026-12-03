@@ -234,9 +234,11 @@ export default function ResultsPage() {
                          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brown"
             >
               <ResultThumb src={it.image_ref} />
-              <div className="flex min-w-0 flex-1 flex-col gap-[6px]">
+              {/* 行高原本 = 字級，truncate 會把字形上下各切掉約 1px；改 leading-normal，
+                  多出的半行距（4/3px）剛好補掉原本 6px 的 gap，卡片高度與行距維持不變 */}
+              <div className="flex min-w-0 flex-1 flex-col">
                 {lines.map((l, i) => (
-                  <div key={i} className={i === 0 ? 'truncate text-base font-bold' : 'truncate text-xs font-normal opacity-70'}>
+                  <div key={i} className={i === 0 ? 'truncate text-base font-bold leading-normal' : 'truncate text-xs font-normal leading-normal opacity-70'}>
                     {l}
                   </div>
                 ))}
@@ -370,9 +372,10 @@ export default function ResultsPage() {
                 className="box-border flex items-center gap-6 rounded-[10px] border border-black bg-[#F5F5F5] p-[30px] text-left text-brown transition hover:brightness-[.98]"
               >
                 <ResultThumb src={it.image_ref} size={160} />
-                <div className="flex min-w-0 flex-1 flex-col gap-2">
+                {/* 同手機版：leading-normal 避免 truncate 切字，gap 從 8 縮成 1，行距維持約 8 */}
+                <div className="flex min-w-0 flex-1 flex-col gap-px">
                   {lines.map((l, i) => (
-                    <div key={i} className={i === 0 ? 'truncate text-xl font-bold text-brown' : 'truncate text-sm font-normal text-brown/70'}>
+                    <div key={i} className={i === 0 ? 'truncate text-xl font-bold leading-normal text-brown' : 'truncate text-sm font-normal leading-normal text-brown/70'}>
                       {l}
                     </div>
                   ))}
