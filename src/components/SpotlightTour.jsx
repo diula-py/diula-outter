@@ -31,11 +31,17 @@ function measure(targets, merge) {
   const top = Math.min(...rs.map((r) => r.top)) - PAD
   const right = Math.max(...rs.map((r) => r.right)) + PAD
   const bottom = Math.max(...rs.map((r) => r.bottom)) + PAD
-  // 每顆按鈕各挖一個洞（外擴 PAD），圓角取短邊一半（膠囊按鈕、圓形問號鈕都對）
-  const holes = rs.map((r) => {
+  // 每顆按鈕各挖一個洞（外擴 PAD）。圓角＝按鈕自己的圓角＋PAD（白邊跟按鈕外框平行），最多到短邊一半：
+  // - 手機膠囊（圓角 50、高 90）→ 算出來超過短邊一半，結果還是膠囊，跟以前一樣；
+  // - 平板卡片（230×142／330×160、圓角 50，2026-12）→ 56，整顆卡片連四個角都框進去。
+  //   以前一律取短邊一半（77），比卡片圓角大，四個角會被遮罩切掉。
+  // 沒設圓角的元素（問號鈕本身是方形 button，圖示是圓的）維持取短邊一半，框成圓形。
+  const holes = rs.map((r, i) => {
     const w = r.width + PAD * 2
     const h = r.height + PAD * 2
-    return { x: r.left - PAD, y: r.top - PAD, w, h, rx: Math.min(w, h) / 2 }
+    const radius = parseFloat(getComputedStyle(els[i]).borderTopLeftRadius) || 0
+    const rx = radius > 0 ? Math.min(radius + PAD, Math.min(w, h) / 2) : Math.min(w, h) / 2
+    return { x: r.left - PAD, y: r.top - PAD, w, h, rx }
   })
   if (merge && holes.length > 1) {
     // 合成一個亮區：外框是全部按鈕加白邊的範圍，圓角沿用按鈕的圓角（不然整塊會變成一顆大膠囊）
