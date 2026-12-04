@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { MagnifyingGlassIcon, ChevronLeftIcon } from '../components/icons'
 import { FormHeader } from '../components/FormKit'
 import BackToTopButton from '../components/BackToTopButton'
@@ -47,7 +47,14 @@ export default function ThreadsSearchPage() {
   const cached = getCachedThreadsPosts()
   const [posts, setPosts] = useState(cached || [])
   const [state, setState] = useState(cached ? 'ready' : 'loading') // loading | ready | error | offline
-  const [query, setQuery] = useState('')
+  // 搜尋字串放在網址的 ?q=，不放元件狀態：點進貼文再返回時元件會重新掛載，
+  // 放元件狀態的話搜尋會被清空、退回完整列表，使用者得重打一次。放網址就自然帶得回來，
+  // 搜尋結果也因此可以直接分享或加書籤。
+  // replace: true 是必要的——每打一個字就推一筆歷史的話，返回鍵會變成一個字一個字倒退。
+  const [searchParams, setSearchParams] = useSearchParams()
+  const query = searchParams.get('q') ?? ''
+  const setQuery = (value) =>
+    setSearchParams(value ? { q: value } : {}, { replace: true })
 
   useEffect(() => {
     let alive = true
