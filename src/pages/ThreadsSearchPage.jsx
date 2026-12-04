@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { MagnifyingGlassIcon, ChevronLeftIcon } from '../components/icons'
 import { FormHeader } from '../components/FormKit'
@@ -37,6 +37,45 @@ function Thumb({ url, size = 100 }) {
       ) : (
         <img src={asset('/icons/logo2.png')} alt="" className="h-full w-full object-cover" />
       )}
+    </div>
+  )
+}
+
+/**
+ * 搜尋框。刻意做成「非受控」（defaultValue + ref），React 不去回寫 value。
+ *
+ * 為什麼不能用受控元件：注音／拼音這類輸入法在組字途中，受控元件每打一個鍵都會觸發
+ * React 回寫 value，iOS Safari 會把還在組字中的注音再插一次 —— 畫面上就變成
+ * 「ㄑㄧㄢㄅㄑㄧㄢㄅㄑㄧㄢㄅㄠ…」整串注音被當成搜尋字，當然什麼都搜不到。
+ * 非受控就沒有回寫這件事，輸入法愛怎麼組字就怎麼組。
+ *
+ * 另外組字期間（compositionstart~end）不送出查詢，等使用者選完字才送：
+ * 不然清單會跟著半成品的注音閃爍、也白跑一堆過濾。
+ */
+function SearchBox({ value, onCommit, boxClassName, inputClassName }) {
+  const inputRef = useRef(null)
+  const composingRef = useRef(false)
+
+  // 外部的值變了（例如從貼文詳情返回、網址帶著 ?q=）才同步進輸入框。
+  // 只在真的不一樣時寫，避免蓋掉使用者正在打的字。
+  useEffect(() => {
+    const el = inputRef.current
+    if (el && el.value !== value) el.value = value
+  }, [value])
+
+  return (
+    <div className={boxClassName}>
+      <MagnifyingGlassIcon className="h-5 w-5 shrink-0" />
+      <input
+        ref={inputRef}
+        type="text"
+        defaultValue={value}
+        onChange={(e) => { if (!composingRef.current) onCommit(e.target.value) }}
+        onCompositionStart={() => { composingRef.current = true }}
+        onCompositionEnd={(e) => { composingRef.current = false; onCommit(e.target.value) }}
+        placeholder="搜尋 Threads 協尋文"
+        className={inputClassName}
+      />
     </div>
   )
 }
@@ -82,16 +121,12 @@ export default function ThreadsSearchPage() {
       <FormHeader title="Threads 尋找遺失物" onBack={() => navigate(-1)} />
 
       {/* 搜尋列（inner）：寬 calc(100% - 44px)、最大 340、高 46、圓角 10、padding 10 20、間距 10、icon 20×20 */}
-      <div className="mt-5 box-border flex h-[46px] w-[calc(100%-44px)] max-w-[340px] shrink-0 items-center gap-[10px] rounded-[10px] border border-black bg-input px-5 py-[10px] land:mt-3 land:max-w-[708px] md:max-w-[708px]">
-        <MagnifyingGlassIcon className="h-5 w-5 shrink-0" />
-        <input
-          type="text"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="搜尋 Threads 協尋文"
-          className="h-[26px] min-w-0 flex-1 bg-transparent p-0 text-sm font-normal leading-[26px] text-brown outline-none placeholder:text-[#888]"
-        />
-      </div>
+      <SearchBox
+        value={query}
+        onCommit={setQuery}
+        boxClassName="mt-5 box-border flex h-[46px] w-[calc(100%-44px)] max-w-[340px] shrink-0 items-center gap-[10px] rounded-[10px] border border-black bg-input px-5 py-[10px] land:mt-3 land:max-w-[708px] md:max-w-[708px]"
+        inputClassName="h-[26px] min-w-0 flex-1 bg-transparent p-0 text-sm font-normal leading-[26px] text-brown outline-none placeholder:text-[#888]"
+      />
 
       {/* 貼文清單：340 寬、卡片間距 15；卡片 padding 20、間距 15、文字 16/500 最多 3 行 */}
       <div className="mt-5 flex w-[calc(100%-40px)] max-w-[340px] flex-col gap-[15px]
@@ -140,16 +175,12 @@ export default function ThreadsSearchPage() {
           </div>
 
           {/* 輸入框要矩形（跟手機版同一套規則：輸入框矩形、按鈕膠囊形），不是膠囊 */}
-          <div className="mt-8 flex h-[74px] items-center gap-5 rounded-[10px] border border-[#492C13] bg-[#F5F5F5] px-6">
-            <MagnifyingGlassIcon className="h-5 w-5 shrink-0 text-brown" />
-            <input
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="搜尋 Threads 協尋文"
-              className="h-full min-w-0 flex-1 bg-transparent p-0 text-base text-brown outline-none placeholder:text-[#888]"
-            />
-          </div>
+          <SearchBox
+            value={query}
+            onCommit={setQuery}
+            boxClassName="mt-8 flex h-[74px] items-center gap-5 rounded-[10px] border border-[#492C13] bg-[#F5F5F5] px-6"
+            inputClassName="h-full min-w-0 flex-1 bg-transparent p-0 text-base text-brown outline-none placeholder:text-[#888]"
+          />
 
           <div className="mt-8 flex flex-col gap-5">
             {state === 'loading' && <LoadingInline />}
