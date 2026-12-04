@@ -203,7 +203,7 @@ export default function SubscribePage() {
         {/* 通知方式：依登入方式自動決定，不給手動選 */}
         <div className="land:col-start-2">
           <p className="mb-2 text-sm font-medium text-brown">通知方式</p>
-          <div className="flex h-11 items-center justify-center rounded-[50px] border-[1.5px] border-black bg-card text-base font-medium text-brown">
+          <div className="flex h-11 items-center justify-center rounded-[10px] border border-black bg-input text-sm text-brown">
             {channel === 'line' ? 'LINE 推播' : 'Email'}
           </div>
           <p className="mt-2 text-xs leading-normal text-brown/70">
@@ -259,7 +259,7 @@ export default function SubscribePage() {
 
           <div className="flex flex-1 flex-col">
             <p className="mb-3 text-base font-medium text-brown">通知方式</p>
-            <div className="flex h-14 items-center justify-center rounded-full border-2 border-black bg-card text-base font-medium text-brown">
+            <div className="flex h-14 items-center justify-center rounded-full border border-black bg-input text-sm text-brown">
               {channel === 'line' ? 'LINE 推播' : 'Email'}
             </div>
             <p className="mt-3 text-sm leading-relaxed text-brown/70">
