@@ -4,14 +4,16 @@
 // RegisterIdPage／MaskingModal），後端的 regions 驗證只能擋「完全沒打碼」，
 // 擋不了「打碼位置亂放」或「照片根本跟證件無關」——這種只有肉眼看得出來。
 //
-// 只給「看」，不給「刪／擋」：這些照片已經进了 diula_id_card，要處理異常帳號
-// 目前是去 Firestore 主控台動手，這頁單純讓管理者先抓得到可疑的那幾筆。
+// 看了之後可以刪：刪的只是這個 collection（diula_id_card）裡的審核用副本——
+// 證件類拾獲物登錄完成後，前端會另外把同一張照片連同品名/標籤寫進 Firestore
+// 的 found_items（使用者「我的拾獲物」看到的正式資料），這頁的刪除不會動到它，
+// 要整筆處理掉還是得去 Firestore 主控台（見下面刪除按鈕旁的提示文字）。
 // 授權跟 AdminSosPage 一樣沿用登入 + ADMIN_OWNER_IDS 白名單，不是管理者回 404。
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { DetailHeader } from '../components/DetailKit'
 import AdminNav from '../components/AdminNav'
-import { adminIdCardImageBlobUrl, adminIdCardsQueue } from '../lib/api'
+import { adminDeleteIdCard, adminIdCardImageBlobUrl, adminIdCardsQueue } from '../lib/api'
 import { friendlyError } from '../lib/errors'
 import { LoadingInline } from '../components/LoadingScreen'
 
@@ -63,6 +65,7 @@ export default function AdminIdCardsPage() {
   const navigate = useNavigate()
   const [items, setItems] = useState(null) // null = 載入中
   const [error, setError] = useState('')
+  const [busyId, setBusyId] = useState('')
 
   const load = async () => {
     setItems(null)
@@ -76,6 +79,21 @@ export default function AdminIdCardsPage() {
   }
 
   useEffect(() => { load() }, [])
+
+  async function del(it) {
+    const label = DOC_TYPE_LABEL[it.docType] || it.docType || '這筆'
+    if (!window.confirm(`確定要刪除這筆「${label}」資料？只會刪這裡的審核副本，無法復原。`)) return
+    setBusyId(it.id)
+    setError('')
+    try {
+      await adminDeleteIdCard(it.id)
+      setItems((prev) => prev.filter((x) => x.id !== it.id))
+    } catch (e) {
+      setError(friendlyError(e))
+    } finally {
+      setBusyId('')
+    }
+  }
 
   return (
     <div className="mx-auto min-h-[calc(100dvh-var(--top-inset))] w-full max-w-[720px] bg-paper pb-[calc(24px+env(safe-area-inset-bottom))]">
@@ -121,6 +139,14 @@ export default function AdminIdCardsPage() {
             )}
 
             <p className="text-[11px] text-brown opacity-60">上傳者：{it.ownerId}</p>
+
+            <div className="flex items-center gap-2">
+              <button type="button" disabled={busyId === it.id} onClick={() => del(it)}
+                className="rounded-[50px] border border-black bg-white px-5 py-2 text-xs font-normal text-error disabled:opacity-50">
+                {busyId === it.id ? '刪除中…' : '刪除'}
+              </button>
+              <span className="text-[11px] text-brown opacity-50">只刪這裡的審核副本，不會動「我的拾獲物」</span>
+            </div>
           </div>
         ))}
       </div>

@@ -182,6 +182,11 @@ async function springJson(path, { method = 'GET', body } = {}) {
 // Authorization header，所以得自己 fetch 成 blob 再轉成本機的 object URL。
 export const adminIdCardsQueue = () => springJson('/api/admin/id-cards')
 
+// 刪除：只刪 diula_id_card 那筆審核用副本，不會動使用者「我的拾獲物」裡的正式資料
+// （見 diula-api 那支的註解）。頁面上會跟管理者講清楚這個邊界。
+export const adminDeleteIdCard = (id) =>
+  springJson(`/api/admin/id-cards/${encodeURIComponent(id)}`, { method: 'DELETE' })
+
 export async function adminIdCardImageBlobUrl(id) {
   const authHeaders = await getAuthHeaders()
   if (!authHeaders) throw new Error('登入狀態已失效，請重新登入')
