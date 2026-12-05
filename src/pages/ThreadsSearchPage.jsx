@@ -8,6 +8,7 @@ import DesktopFooter from '../components/DesktopFooter'
 
 import { fetchThreadsPosts, getCachedThreadsPosts } from '../lib/api'
 import { normalizeIdWording } from '../lib/text'
+import { expandSearchTerms } from '../data/searchSynonyms'
 import { asset } from '../lib/asset'
 import { LoadingInline } from '../components/LoadingScreen'
 
@@ -104,11 +105,14 @@ export default function ThreadsSearchPage() {
     return () => { alive = false }
   }, [])
 
+  // 同義詞展開：打「行動電話」也要找得到寫「手機」的貼文。把查詢字展開成一組同義詞，
+  // 貼文內文（正規化小寫後）含「任一個」就算命中。沒打字時回全部。
   const filtered = useMemo(() => {
-    const q = normalizeIdWording(query.trim())
+    const terms = expandSearchTerms(query)
+    if (terms.length === 0) return posts
     return posts.filter((p) => {
-      const okText = !q || normalizeIdWording(String(p.text || '')).includes(q)
-      return okText
+      const text = normalizeIdWording(String(p.text || '')).toLowerCase()
+      return terms.some((t) => text.includes(t))
     })
   }, [posts, query])
 
