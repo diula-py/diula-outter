@@ -8,6 +8,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { DetailHeader } from '../components/DetailKit'
+import AdminNav from '../components/AdminNav'
 import { adminSosApprove, adminSosQueue, adminSosReject, adminSosTakedown, wakeFlask } from '../lib/api'
 import { friendlyError } from '../lib/errors'
 import { LoadingInline } from '../components/LoadingScreen'
@@ -100,6 +101,7 @@ export default function AdminSosPage() {
   return (
     <div className="mx-auto min-h-[calc(100dvh-var(--top-inset))] w-full max-w-[720px] bg-paper pb-[calc(24px+env(safe-area-inset-bottom))]">
       <DetailHeader title="協尋文審核" onBack={() => navigate('/')} />
+      <AdminNav current="/admin" />
 
       <div className="flex gap-2 px-5 pt-4">
         {TABS.map((t) => (
