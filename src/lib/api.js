@@ -160,6 +160,39 @@ export const adminSosReject = (id, reason) =>
 export const adminSosTakedown = (id) =>
   flaskJson(`/admin/sos/${encodeURIComponent(id)}/takedown`, { method: 'POST' })
 
+// Spring 版的 flaskJson：帶登入憑證打 Spring Boot（diula-api），非 2xx 丟 HttpError。
+// 目前只有管理者抽查證件照這條路用得到，所以放在要用的地方旁邊，不提前搬去共用。
+async function springJson(path, { method = 'GET', body } = {}) {
+  const authHeaders = await getAuthHeaders()
+  if (!authHeaders) throw new Error('登入狀態已失效，請重新登入')
+  const init = { method, headers: { ...authHeaders } }
+  if (body !== undefined) {
+    init.headers['Content-Type'] = 'application/json'
+    init.body = JSON.stringify(body)
+  }
+  const res = await apiFetch(spring(path), init)
+  const json = await res.json().catch(() => ({}))
+  if (!res.ok) throw new HttpError(res.status, json.error)
+  return json
+}
+
+// 小後台：抽查所有人上傳的打碼證件照（見 diula-api 的 IdCardController 2026-12 加的
+// /admin/id-cards）。非管理者一樣回 404。只回 metadata，圖片另外用
+// adminIdCardImageBlobUrl 抓——Spring 那支圖片端點要登入憑證，<img src> 掛不上
+// Authorization header，所以得自己 fetch 成 blob 再轉成本機的 object URL。
+export const adminIdCardsQueue = () => springJson('/api/admin/id-cards')
+
+export async function adminIdCardImageBlobUrl(id) {
+  const authHeaders = await getAuthHeaders()
+  if (!authHeaders) throw new Error('登入狀態已失效，請重新登入')
+  const res = await apiFetch(spring(`/api/admin/id-cards/${encodeURIComponent(id)}/image`), {
+    headers: authHeaders,
+  })
+  if (!res.ok) throw new HttpError(res.status)
+  const blob = await res.blob()
+  return URL.createObjectURL(blob)
+}
+
 // Threads 貼文：優先讀每日靜態快照（diula-web GitHub Pages，永遠醒著、CDN、秒開），
 // 讀不到才退回會睡的 Spring Boot /api/posts（Render 冷啟動要 ~50 秒）。
 // 資料一天才更新一次（scraper 每天跑），快照由每日同步的 export_threads_snapshot.py 產生並推上 Pages。
